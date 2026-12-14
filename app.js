@@ -12,16 +12,61 @@ $('#copy').onclick=async e=>{
  catch{msg.select();e.target.textContent='Select Copy on your device'}
 }
 }
-$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',$('nav').classList.toggle('show'))
-$('nav').onclick=()=>{$('nav').classList.remove('show');$('#toggle').setAttribute('aria-expanded','false')}
-document.querySelectorAll('.drop button').forEach(button=>{
- button.onclick=e=>{
-  e.stopPropagation()
-  const open=button.getAttribute('aria-expanded')==='true'
-  document.querySelectorAll('.drop button').forEach(b=>b.setAttribute('aria-expanded','false'))
-  button.setAttribute('aria-expanded',!open)
+const header=$('header'),menu=$('#menu'),toggle=$('#toggle')
+const drops=[...menu.querySelectorAll('.drop')]
+function expand(active){
+ for(const item of drops)item.querySelector('button').setAttribute('aria-expanded',item===active)
+}
+function mobile(open){
+ menu.classList.toggle('show',open)
+ toggle.setAttribute('aria-expanded',open)
+ expand(null)
+}
+toggle.onclick=()=>mobile(!menu.classList.contains('show'))
+for(const item of drops){
+ const button=item.querySelector('button')
+ let hovered=false
+ item.onpointerenter=e=>{
+  if(e.pointerType==='mouse' && innerWidth>920){hovered=true;expand(item)}
+ }
+ item.onpointerleave=()=>{
+  hovered=false
+  if(innerWidth>920&&!item.contains(document.activeElement)&&button.getAttribute('aria-expanded')==='true')expand(null)
+ }
+ button.onclick=()=>{
+  expand(hovered||button.getAttribute('aria-expanded')!=='true'?item:null)
+  hovered=false
+  if(innerWidth>920)button.blur()
+ }
+ item.onfocusout=e=>{if(e.relatedTarget&&!item.contains(e.relatedTarget))expand(null)}
+}
+document.addEventListener('click',e=>{if(!header.contains(e.target)||e.target.closest('a'))mobile(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const active=menu.querySelector('[aria-expanded=true]')
+  if(active){expand(null);active.focus()}
+  else if(menu.classList.contains('show')){mobile(false);toggle.focus()}
  }
 })
-function dismiss(){document.querySelectorAll('.drop button').forEach(b=>b.setAttribute('aria-expanded','false'))}
-document.addEventListener('click',dismiss)
-document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+matchMedia('(max-width:920px)').onchange=()=>mobile(false)
+let anchor=scrollY
+function scrollHeader(){
+ const y=Math.max(0,scrollY)
+ header.classList.toggle('raised',y>10)
+ if(y<95||y<anchor-6||menu.classList.contains('show'))header.classList.remove('away')
+ else if(y>anchor+6){header.classList.add('away');expand(null)}
+ if(Math.abs(y-anchor)>6||y===0)anchor=y
+}
+addEventListener('scroll',scrollHeader,{passive:true})
+scrollHeader()
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('arrive')
+   observer.unobserve(entry.target)
+  }
+ })
+ document.querySelectorAll('.heading,.deck .tile,.feature,.options article,.process>div,.quick>div,.band h2').forEach(el=>{
+  if(el.getBoundingClientRect().top>=innerHeight)observer.observe(el)
+ })
+}

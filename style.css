@@ -91,7 +91,6 @@ header{position:relative;z-index:5;background:var(--cream);padding:18px 5%}
 .sub{display:none;position:absolute;top:100%;left:-22px;width:245px;background:var(--cream);padding:14px 22px;box-shadow:0 14px 26px #42270e18}
 .sub a{padding:12px 0;display:block;border-bottom:1px solid #eadfd0}
 .drop button[aria-expanded=true]+.sub{display:block}
-@media(hover:hover) and (min-width:921px){.drop:hover .sub{display:block}}
 .hero .cta,.actions .cta{display:inline-flex;margin:6px 10px 0 0}
 .hero .cta+.cta{color:#4b3724;background:transparent;border:1px solid #947956}
 .hero .cta+.cta:hover{background:#fff}
@@ -196,4 +195,73 @@ section,.quick,.process,.showcase,#concerns{padding-block:34px}
 .feature .tile{min-height:305px}
 .hero p,.lead p{font-size:14px;margin:12px 0}
 .grid a{font-size:18px;padding:12px 14px}
+}
+
+/* Shared navigation, warm tonal transitions and photography */
+html{scroll-padding-top:90px;--mist:#f7f6f4;--sand:#eee6db;--light:#fffefa}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(105deg,var(--mist),var(--cream) 58%,#f6f3ef);border-color:transparent;transition:transform .34s ease,box-shadow .3s,border-color .3s}
+header.raised,header:has(.show),header:has(.drop [aria-expanded=true]){box-shadow:0 10px 30px #35251212;border-color:#42311e15}
+header.away:not(:focus-within){transform:translateY(-102%);box-shadow:none}
+header .cta{background:#302e2c;border-radius:4px;transition:background .3s}
+header .cta:hover,header .cta:focus-visible{background:#86633d}
+nav [aria-current]{border:0;color:#352e28}
+nav>a,.drop>a{position:relative;color:#635e58;padding-block:8px}
+nav>a:after,.drop>a:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#ab8961;transform:scaleX(0);transform-origin:left;transition:transform .28s}
+nav [aria-current]:after,nav>a:is(:hover,:focus-visible):after,.drop:is(:hover,:focus-within)>a:after,.drop:has([aria-expanded=true])>a:after{transform:scaleX(1)}
+.drop button{font-size:0;color:inherit}
+.drop button:after{content:'';display:block;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.drop button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.sub{background:linear-gradient(140deg,#fff,#fbf8f3);border-radius:0 0 9px 9px;padding:10px}
+.sub a{padding:13px;border-color:#d6c1ad52;transition:padding .24s,background-color .24s,box-shadow .24s}
+.sub a:is(:hover,:focus-visible){padding-left:20px;background:#f7f3ed;box-shadow:inset 2px 0 #b39168}
+@media(min-width:921px){
+nav{margin-left:auto;margin-right:3vw}
+.sub{display:block;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .22s,transform .22s,visibility .22s}
+.drop button[aria-expanded=true]+.sub{opacity:1;visibility:visible;transform:none}
+}
+@media(max-width:920px){.drop button{padding:14px 18px}.sub{padding-block:0}nav.show,.drop button[aria-expanded=true]+.sub{animation:unfold .25s ease-out}}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
+main{background:linear-gradient(135deg,var(--cream),var(--light) 48%,#f4eee6)}
+.hero,.intro,.split{background:linear-gradient(115deg,var(--mist),var(--cream) 43%,#eee2d3)}
+.showcase,.paper,.quick{background:linear-gradient(155deg,#f5f3ef,#efeae3 55%,#e9e4dc)}
+#concerns,.process,.paper+.band,#faq{background:linear-gradient(120deg,var(--light),#faf7f2 65%,#f4eee7)}
+.band{background:linear-gradient(112deg,#ede5da,#f9f4ed)}
+footer{background:linear-gradient(125deg,#e8e4de,var(--sand),#ded4c8)}
+.tile,article,.grid a{background:linear-gradient(140deg,#fffefa,#f8f4ef)}
+.feature .caption{background:linear-gradient(180deg,#30231604 18%,#25190e35 38%,#231c17bf 76%,#221b17ed)}
+@media(min-width:701px){
+.hero:before,.intro .photo{mask-image:linear-gradient(90deg,transparent,#0002 10%,#0009 29%,#000e 48%,black 63%)}
+}
+@media(min-width:1700px){.hero:before,.intro .photo{mask-image:linear-gradient(90deg,transparent,#0009 29%,black 58%,black 84%,transparent)}}
+@media(max-width:700px){.hero:before,.intro .photo{mask-image:linear-gradient(black 46%,#000c 68%,#0003 90%,transparent)}}
+@media(prefers-reduced-motion:no-preference){
+.arrive{animation:appear .55s ease-out backwards}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* The four clinical photographs share a single 2 × 2 sheet. */
+.scene:before{inset:auto;left:50%;top:50%;translate:-50% -50%;width:max(101cqw,67.4cqh);height:max(151.5cqw,101cqh);background:url(assets/clinical.png) 0 0/200% 200% no-repeat;transition:transform .85s cubic-bezier(.17,.64,.3,1)}
+.scene1:before{background-position:100% 0}.scene2:before{background-position:0 100%}.scene3:before{background-position:100% 100%}
+.feature{background:#fff9;gap:1px}
+.feature .tile{min-height:clamp(385px,32vw,480px)}
+.feature .caption{padding:clamp(19px,1.8vw,28px);background:linear-gradient(180deg,transparent 23%,#11151d19 40%,#12182093 65%,#12141bdd)}
+.feature h3{font-size:clamp(22px,1.8vw,27px);font-weight:600}
+.feature p{margin:12px 0 0;min-height:4.8em;font-size:14px}
+.cue{position:absolute;inset:33% 0 auto;display:grid;justify-items:center;gap:15px;opacity:0;transform:translateY(-30%);color:white;transition:opacity .32s,transform .43s;font:600 10px Arial;letter-spacing:1.55px;text-transform:uppercase;text-shadow:0 1px 5px #0009}
+.cue svg{box-sizing:border-box;width:72px;height:72px;padding:19px;border:1px solid #fffc;border-radius:50%;background:#333b4a33;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.feature .tile:is(:hover,:focus-visible) .cue{opacity:1;transform:translateY(-50%)}
+.feature .tile:is(:hover,:focus-visible) .scene:before{transform:scale(1.085)}
+.feature .tile:focus-visible{outline:3px solid white;outline-offset:-4px}
+.scene:after{content:'';position:absolute;inset:0;background:#121b2b;opacity:0;transition:opacity .4s}
+.tile:is(:hover,:focus-visible) .scene:after{opacity:.27}
+.credit{text-align:right;color:#685f55;font-size:11px;margin-top:10px}
+@media(max-width:700px),(hover:none){
+ .cue{opacity:1;transform:translateY(-50%);font-size:9px;gap:10px}
+ .cue svg{width:58px;height:58px;padding:15px}
+ .scene:after{opacity:.18}
+}
+@media(max-width:700px){
+ .feature .tile{min-height:390px;flex-basis:min(86%,315px)}
+ .feature{background:none;gap:6px}
 }

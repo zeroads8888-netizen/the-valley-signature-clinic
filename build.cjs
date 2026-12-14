@@ -36,17 +36,33 @@ function page(file,title,body,active=file){
  }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=compact1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=valley2"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
-<script src="app.js"></script></body></html>`)
+<script src="app.js?v=valley2"></script></body></html>`)
 }
 const split=(text,img)=>'<section class="split"><div>'+text+'</div><img alt="" src="assets/'+img+'.png"></section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
 const photos=['profile','serum','portrait','vials','jaw','device','waist']
 const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health']
 const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
+const scenes={
+ 1:['Skin Boosters','Explore injectable options for skin hydration and texture.','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 4'],
+ 5:['Lifting & Tightening','Compare HIFU, Ultherapy and Density for the face and neck.','M12 13V3m-4 4 4-4 4 4M3 7v3m18-3v3M5 14q7 5 14 0M3 18q9 6 18 0'],
+ 2:['Dermal Fillers','Discuss changes in facial volume and definition with your doctor.','M9 2q8 0 8 6l3 5-3 1-1 5q-1 2-6 1l-1 2M4 7q0 8 9 9M6 4q1 7 7 8'],
+ 4:['Endolift','Explore treatment areas along the lower face, jawline and neck.','M2 5h9l5 4-5 4H2ZM16 9h6M17 5l3-3m-3 11 3 3M2 20q6-4 11 0t9 0']
+}
+function featured(ids){
+ return '<div class="feature">'+ids.map((i,n)=>{
+ const [title,copy,path]=scenes[i]
+ return `<a class="tile" href="${slugs[i]}.html">
+ <div class="photo scene scene${n}"></div>
+ <div class="caption"><h3>${title}</h3><p>${copy}</p></div>
+ <div class="cue"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>View this treatment</div>
+ </a>`
+ }).join('')+'</div><div class="credit">AI-generated illustrations of treatment settings</div>'
+}
 const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
 <a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment　→</em></div></a>`).join('')+'</div>'
 const treatments=ids=>deck(ids)
@@ -56,7 +72,7 @@ const processBlock='<section class="two process">'+photo('mirror')+'<div>'+label
 const band=(title,cta)=>'<section class="band"><h2>'+title+'</h2>'+cta+'</section>'
 const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+' <span>↗</span></a>').join('')
 page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a>'+plan()+'</div>')+
- '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+deck([1,5,2,4],true)+'</section>'+
+ '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
 page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments and weight management. Choose a category to see individual options and questions for your consultation.','mirror',plan())+

@@ -143,3 +143,57 @@ footer .logo,footer div:last-child{width:100%;text-align:left}
 .deck .tile:last-child:nth-child(7) .caption{padding:12px}
 .deck .tile:last-child:nth-child(7) .photo{height:clamp(245px,21vw,390px)}
 }
+
+/* Compact type and layout across the clinic guide */
+body{font-size:14px}
+header{padding-block:14px}
+nav{font-size:13px;gap:2.6vw}
+.cta{height:42px;padding-inline:21px;font-size:10px;letter-spacing:1.15px;gap:12px}
+.label{font-size:10px;letter-spacing:2px}
+h1,main>section:not(.hero) h1{font-size:clamp(44px,4.35vw,62px);line-height:1.04;margin:20px 0}
+h2,.heading h2,.band h2{font-size:clamp(32px,3vw,42px);line-height:1.1}
+h2{margin:15px 0 28px}
+h3,summary,.row,.point,.two h2{font-size:24px}
+summary,.point,.row{padding-block:16px}
+.hero p,.lead p{font-size:15px;line-height:1.65;margin:14px 0 20px}
+section,.quick,.process,.showcase,#concerns{padding-block:50px}
+.heading{margin-bottom:26px}
+.intro{min-height:clamp(350px,31vw,475px);padding-block:42px}
+.feature .tile{min-height:clamp(320px,26vw,400px)}
+.caption{padding-top:16px}
+.caption p{font-size:13px;margin:9px 0 16px}
+.tile .photo{height:clamp(160px,14vw,230px)}
+.feature .photo{height:100%}
+.process .photo,.split img{height:clamp(315px,30vw,450px)}
+.grid a{font-size:20px;padding:18px 14px}
+article{padding:24px}
+@media(min-width:701px){
+header,footer,main>section:not(#faq){padding-inline:max(6%,(100% - 1220px)/2)}
+.hero{min-height:clamp(410px,35vw,540px);padding-block:45px;background:none;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;background:url(assets/portrait.png) center 42%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+.hero>div{width:56%}
+.hero .cta{margin-right:5px}
+}
+@media(min-width:1700px){.hero:before,.intro .photo{right:calc(50% - 850px);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 87%,transparent)}}
+@media(min-width:701px) and (max-width:920px){
+.hero .cta{font-size:9px;padding-inline:12px;gap:6px}
+.hero:before{left:42%;background-position:40% center}
+.hero h1{font-size:4.9vw}
+}
+@media(max-width:700px){
+header{padding:13px 4%}
+header .cta{padding:0 10px;font-size:9px;height:34px}
+.hero{padding-top:min(58vw,300px);min-height:0}
+.hero{position:relative;isolation:isolate;background:none}
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:min(64vw,330px);background:url(assets/portrait.png) center 38%/cover;mask-image:linear-gradient(#000 62%,transparent);z-index:-1}
+h1,main>section:not(.hero) h1{font-size:clamp(33px,9.2vw,42px);margin:12px 0 16px}
+h2,.heading h2,.band h2{font-size:30px}
+h3,summary,.row,.point{font-size:22px}
+section,.quick,.process,.showcase,#concerns{padding-block:34px}
+.intro{padding-block:0 32px;min-height:auto}
+.intro .photo,.tile .photo,.process .photo,.split img{height:min(52vw,290px)}
+.feature .photo{height:100%}
+.feature .tile{min-height:305px}
+.hero p,.lead p{font-size:14px;margin:12px 0}
+.grid a{font-size:18px;padding:12px 14px}
+}

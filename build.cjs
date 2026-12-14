@@ -28,36 +28,61 @@ const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+' <span>↗</sp
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
 const label=t=>'<div class="label">'+t+'</div>'
 function page(file,title,body,active=file){
- const links=Object.entries(nav).map(([k,v])=>'<a '+(k===active?'aria-current="page" ':'')+'href="'+k+'.html">'+v+'</a>').join('')
+ let links=Object.entries(nav).map(([k,v])=>'<a '+(k===active?'aria-current="page" ':'')+'href="'+k+'.html">'+v+'</a>').join('')
+ for(const [key,list] of [['treatments',groups.map((g,i)=>[g[0],slugs[i]])],['concerns',concerns]]){
+ const start=links.lastIndexOf('<a ',links.indexOf(key+'.html'))
+ const end=links.indexOf('</a>',start)+4
+ links=links.slice(0,start)+'<div class="drop">'+links.slice(start,end)+'<button aria-expanded="false" aria-label="Show '+key+'">⌄</button><div class="sub">'+list.map(([name,url])=>'<a href="'+url+'.html">'+name+'</a>').join('')+'</div></div>'+links.slice(end)
+ }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
-<main>${body}</main><footer>© The Valley Signature Clinic <a href="consultation.html">Consultation ↗</a></footer>
+<main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
 <script src="app.js"></script></body></html>`)
 }
 const split=(text,img)=>'<section class="split"><div>'+text+'</div><img alt="" src="assets/'+img+'.png"></section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
-const treatments=ids=>ids.map(i=>row(slugs[i],groups[i][0],groups[i][1],i)).join('')
+const photos=['profile','serum','portrait','vials','jaw','device','waist']
+const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health']
+const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
+const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
+<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment　→</em></div></a>`).join('')+'</div>'
+const treatments=ids=>deck(ids)
+const banner=(tag,heading,copy,picture,buttons)=>`<section class="intro">${photo(picture)}<div class="lead">${label(tag)}<h1>${heading}</h1><p>${copy}</p><div class="actions">${buttons}</div></div></section>`
+const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions →</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
+const processBlock='<section class="two process">'+photo('mirror')+'<div>'+label('Your consultation')+'<h2>Planning your <i>visit</i></h2>'+['Share your concerns','Compare the options','Plan your next steps','Discuss follow-up'].map((t,i)=>'<details '+(i?'':'open')+'><summary><b>0'+(i+1)+'</b>'+t+'</summary><p>'+['Describe what you notice and what you would like to keep unchanged. Bring details of any past treatments.','Ask about expected changes, risks and alternatives, including the option to wait.','Discuss your schedule, recovery time and any events coming up before deciding.','Ask when to check in, what to expect after your visit and whom to contact with questions.'][i]+'</p></details>').join('')+'</div></section>'
 const band=(title,cta)=>'<section class="band"><h2>'+title+'</h2>'+cta+'</section>'
 const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+' <span>↗</span></a>').join('')
-page('index','Home',fs.readFileSync('hero.inc','utf8')+
-'<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
-split(label('Treatment guide')+'<h2>Explore our <i>treatments</i></h2><p>From skin boosters to device treatments, browse seven categories and bring your questions to a consultation.</p>'+link('treatments.html','All treatments'),'device')+
-band('Your first <i>visit</i>',link('faq.html','Read the FAQ')))
+page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a>'+plan()+'</div>')+
+ '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+deck([1,5,2,4],true)+'</section>'+
+ '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
+ processBlock+faq+band('Start with a <i>conversation</i>',plan()))
+page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments and weight management. Choose a category to see individual options and questions for your consultation.','mirror',plan())+
+ '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern ↗</a></div>'+deck([0,1,2,3,4,5,6])+'</section>'+processBlock+faq+band('Unsure where to start?',plan()))
 page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'profile')+band('Know the treatment name?',link('treatments.html','All treatments')))
-page('treatments','Treatments','<section class="catalog"><aside>'+label('Treatment guide')+'<h1>Our <i>treatments</i></h1><img alt="" src="assets/serum.png"></aside><div>'+treatments(slugs.map((_,i)=>i))+'</div></section>'+band('Unsure where to start?',link('concerns.html','Browse concerns')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 concerns.forEach(([title,slug,desc,areas,ids],i)=>{
  page(slug,title,split('<a class="label" href="concerns.html">← All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['profile','serum','portrait','profile','serum'][i])+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
+const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro']]
+const prompts=[
+ ['Which Korean product is available, and how might my expressions change?'],
+ ['What changes in hydration would be realistic for my skin?','What ingredients does this formulation contain?','How would we track changes in texture?','How would you decide on the interval between visits?','Which Rejuran formulation are we discussing?','Why consider this pairing over a single product?'],
+ ['Which formulation would suit the area I want to discuss?'],
+ ['How would we decide whether to plan another session?','What alternatives should I compare for my goals?','What is the exact formulation and its intended use?'],
+ ['Which part of my lower face would you assess?','How would we evaluate changes along the neck?','What factors might affect my chin profile?'],
+ ['Would you assess my face alone or my neck as well?','How do you choose the area to focus on?','How does this compare with ultrasound options?','What would each device contribute to the plan?'],
+ ['What are the eligibility criteria, risks and alternatives to prescription medication?']]
 groups.forEach(([title,options,desc],i)=>{
- page(slugs[i],title,split('<a class="label" href="treatments.html">← All treatments</a><h1>'+title+'</h1><p>'+desc+'</p>'+plan(title),images[i])+
- '<section class="paper two"><div>'+label(i===4?'Treatment areas':'Options to discuss')+'<h2>'+options.split(' · ').join('<br>')+'</h2></div><div>'+label('Questions for your doctor')+points(questions[i])+'<p>Discuss risks, recovery time and alternatives before choosing a treatment.</p><a href="faq.html">Read the FAQ ↗</a></div></section>'+
+ const opts=optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
+ page(slugs[i],title,banner('<a href="treatments.html">← All treatments</a>',title,desc,photos[i],plan(title))+
+ '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+title.toLowerCase()+'</i></h2><div class="options">'+opts+'</div></section>'+
+ '<section class="two process">'+photo(i===2?'mirror':'portrait')+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join('')),'treatments')
 })
 page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+fs.readFileSync('faq.inc','utf8')+
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')
-page('consultation','Consultation',split(label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...groups,...concerns].map(c=>'<option>'+c[0]+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p>','portrait'))
+page('consultation','Consultation',split(label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p>','portrait'))

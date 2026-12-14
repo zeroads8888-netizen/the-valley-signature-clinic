@@ -1,0 +1,3 @@
+<details><summary>Do I need to choose a treatment first?</summary><p>No. You can start with a concern or a question. Discuss your goals, medical history and alternatives with your doctor before deciding.</p></details>
+<details><summary>Can I discuss more than one concern?</summary><p>Yes. Bring a short list of your priorities and mention any previous treatments, including when you had them.</p></details>
+<details><summary>How do I plan around an event?</summary><p>Share the date at your consultation. Ask about recovery time, possible side effects and when to expect changes for each option.</p></details>

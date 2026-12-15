@@ -247,7 +247,7 @@ footer{background:linear-gradient(125deg,#e8e4de,var(--sand),#ded4c8)}
 .feature .tile{min-height:clamp(385px,32vw,480px)}
 .feature .caption{padding:clamp(19px,1.8vw,28px);background:linear-gradient(180deg,transparent 23%,#11151d19 40%,#12182093 65%,#12141bdd)}
 .feature h3{font-size:clamp(22px,1.8vw,27px);font-weight:600}
-.feature p{margin:12px 0 0;min-height:4.8em;font-size:14px}
+.feature p{margin:12px 0 0;min-height:5.1em;font-size:14px}
 .cue{position:absolute;inset:33% 0 auto;display:grid;justify-items:center;gap:15px;opacity:0;transform:translateY(-30%);color:white;transition:opacity .32s,transform .43s;font:600 10px Arial;letter-spacing:1.55px;text-transform:uppercase;text-shadow:0 1px 5px #0009}
 .cue svg{box-sizing:border-box;width:72px;height:72px;padding:19px;border:1px solid #fffc;border-radius:50%;background:#333b4a33;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .feature .tile:is(:hover,:focus-visible) .cue{opacity:1;transform:translateY(-50%)}
@@ -264,4 +264,31 @@ footer{background:linear-gradient(125deg,#e8e4de,var(--sand),#ded4c8)}
 @media(max-width:700px){
  .feature .tile{min-height:390px;flex-basis:min(86%,315px)}
  .feature{background:none;gap:6px}
+}
+
+@font-face{font-family:"Libre Caslon Text";src:url(assets/Caslon.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/Montserrat.ttf) format("truetype");font-weight:100 900;font-display:swap}
+body,.cta,.label,.row p,select,textarea,.caption b,article b,footer b,.caption em,article a,.cue{font-family:Montserrat,Arial,sans-serif}
+nav{font-weight:500;letter-spacing:normal}
+.cta,.caption em,article a{font-weight:600;letter-spacing:.55px}
+.label,.cue{font-weight:700}
+h1,h2,h3,.feature h3,.row,.grid a,summary,.point{
+ font-family:"ITC Caslon 224 Std","Libre Caslon Text",Georgia,serif;
+ font-weight:400;letter-spacing:-.025em;line-height:1.2;
+ -webkit-text-stroke:.019em currentColor
+}
+h1 i,h2 i{font-style:normal;color:inherit}
+h1,main>section:not(.hero) h1{font-size:clamp(38px,3.65vw,52px);line-height:1.1}
+h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
+.feature h3,h3{font-size:clamp(20px,1.55vw,22px);line-height:1.22}
+.feature p{font-size:15px;line-height:1.7;letter-spacing:-.015em}
+.feature .caption{padding:clamp(18px,1.95vw,30px)}
+.feature p,.hero p,.lead p{font-weight:400}
+@media(max-width:1000px){.hero .cta{padding-inline:11px;gap:6px;font-size:9px}}
+@media(max-width:700px){
+ h1,main>section:not(.hero) h1{font-size:clamp(28px,8.6vw,34px)}
+ h2,.heading h2,.band h2{font-size:26px}
+ .feature p{font-size:14px}
+ .hero .cta,header .cta{font-size:9px;letter-spacing:.15px;padding-inline:9px}
+ .hero .cta span{display:none}
 }

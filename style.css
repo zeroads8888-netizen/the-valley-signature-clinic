@@ -306,3 +306,30 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
 .brand a:last-child{margin-top:16px;border-top:1px solid var(--line);padding-top:18px}
 .packNote{font-size:12px;margin:18px 0 0}
 @media(min-width:850px){.options:has(.brand){grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}}
+
+.serviceHead{display:flex;gap:5%;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#f7f6f4,#fbf9f5 45%,#efe5d7)}
+.serviceHead>div{max-width:720px}
+.serviceHead:has(figure)>div{width:48%}
+.serviceHead figure,.visit{margin:0;min-width:0}
+.serviceHead figure{width:47%}
+.productShots{display:flex;align-items:center;justify-content:center;overflow:hidden;background:white;border-radius:10px;height:clamp(205px,19vw,290px);padding:14px}
+.productShots img{width:100%;min-width:0;height:100%;object-fit:contain;transition:transform .5s}
+.productShots:hover img{transform:scale(1.04)}
+.productOption .productShots{margin:-12px -12px 20px}
+.productOption .productShots:has(img+img){gap:6px;padding:6px}
+.serviceHead figcaption,.visit figcaption{font-size:11px;line-height:1.55;color:#635c55;margin-top:9px}
+.visitPhoto{overflow:hidden;position:relative;border-radius:10px;aspect-ratio:1.5}
+.visitPhoto:before{content:'';position:absolute;inset:0;background:url(assets/injectable-visits.png) 0 0/201% 201% no-repeat}
+:is(.visit4,.visit5,.visit6,.visit7):before{background-image:url(assets/device-visits.png)}
+:is(.visit1,.visit5):before{background-position:100% 0}
+:is(.visit2,.visit6):before{background-position:0 100%}
+:is(.visit3,.visit7):before{background-position:100% 100%}
+@media(min-width:1050px){.serviceOptions .options{grid-template-columns:repeat(3,minmax(0,1fr))}.serviceOptions article:only-child,.serviceOptions article:nth-child(4):last-child{grid-column:1/-1}}
+@media(max-width:700px){.serviceHead{display:grid;gap:26px}.serviceHead:has(figure)>div,.serviceHead figure{width:100%}.serviceHead h1{overflow-wrap:anywhere}.serviceHead>div{min-width:0}}
+@media(min-width:850px){
+ .serviceHead:not(:has(figure))>div{max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:center}
+ .serviceHead:not(:has(figure)) .label{grid-area:1/1}
+ .serviceHead:not(:has(figure)) h1{grid-area:2/1;margin:12px 0 0}
+ .serviceHead:not(:has(figure)) p{grid-area:1/2;margin:0}
+ .serviceHead:not(:has(figure)) .cta{grid-area:2/2;margin-top:12px}
+}

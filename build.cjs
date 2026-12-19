@@ -38,7 +38,7 @@ function page(file,title,body,active=file){
  }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=brands3"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=visits8"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
@@ -107,11 +107,40 @@ const prompts=[
  ['Would you assess my face alone or my neck as well?','How do you choose the area to focus on?','How does this compare with ultrasound options?','What would each device contribute to the plan?'],
  ['What are the eligibility criteria, risks and alternatives to prescription medication?'],
  ['What is in each drip and why might it be considered?','What health conditions, allergies or medicines should I discuss first?','How long should I allow for the consultation and infusion?']]
+const featuredProducts = [
+ ['toxin.jpg','Botulinum toxin vial · illustrative packaging'],
+ null,null,null,
+ ['lasemar.webp','Endolift · LASEmaR 1500 laser system'],
+ null,
+ ['mounjaro.jpg','Mounjaro · example packaging'],
+ ['infusion.jpg','IV infusion equipment · illustrative example']
+]
+const collections = {
+ 1:['profhilo.jpg','exohl.png','nctf.jpg','hilowave.jpg','rejuran.jpg','juvelook.webp inno.jpg'],
+ 3:['sculptra.jpg','radiesse.png','pbserum.jpg'],
+ 5:['hifu.jpg','ultherapy.png','density.png']
+}
+const visitText=['Forehead assessment for expression lines','Skin booster appointment','Facial proportions assessment','Cheek assessment for biostimulation','Lower face laser treatment','Ultrasound treatment along the jaw','Weight management consultation','IV infusion visit']
+function productImages(files,title){
+ return '<div class="productShots">'+files.split(' ').map((src,j)=>'<img src="assets/products/'+src+'" alt="'+(title.split(' + ')[j]||title)+'">').join('')+'</div>'
+}
+function treatmentHead(i,title,desc){
+ const item=featuredProducts[i]
+ const visual=item?'<figure>'+productImages(...item)+'<figcaption>'+item[1]+'</figcaption></figure>':''
+ return '<section class="serviceHead"><div>'+label('<a href="treatments.html">← All treatments</a>')+'<h1>'+title+'</h1><p>'+desc+'</p>'+plan(title)+'</div>'+visual+'</section>'
+}
+function treatmentOptions(i){
+ if(i===2)return brandCards
+ return optionsByType[i].map((name,j)=>{
+ const file=collections[i]?.[j]
+ return `<article class="${file?'productOption':''}">${file?productImages(file,name):''}<b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`
+ }).join('')
+}
 groups.forEach(([title,options,desc],i)=>{
- const opts=i===2?brandCards:optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
- page(slugs[i],title,banner('<a href="treatments.html">← All treatments</a>',title,desc,photos[i],plan(title))+
- '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+(i===2?'<p class="packNote">Packaging examples are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
- '<section class="two process">'+photo(i===2?'mirror':'portrait')+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
+ const opts=treatmentOptions(i)
+ page(slugs[i],title,treatmentHead(i,title,desc)+
+ '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
+ '<section class="two process">'+'<figure class="visit"><div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div><figcaption>'+visitText[i]+' · AI illustration</figcaption></figure>'+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })
 page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+fs.readFileSync('faq.inc','utf8')+

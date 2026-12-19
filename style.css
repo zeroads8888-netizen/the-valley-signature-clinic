@@ -292,3 +292,5 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
  .hero .cta,header .cta{font-size:9px;letter-spacing:.15px;padding-inline:9px}
  .hero .cta span{display:none}
 }
+.iv{background-image:url(assets/iv.png);background-position:62% center}
+@media(min-width:1001px){.deck:has(>.tile:nth-child(8)){grid-template-columns:repeat(6,minmax(0,1fr))}.deck:has(>.tile:nth-child(8))>.tile{grid-column:span 2}.deck:has(>.tile:nth-child(8))>.tile:nth-child(n+7){grid-column:span 3}}

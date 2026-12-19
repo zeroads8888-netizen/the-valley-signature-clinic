@@ -1,13 +1,14 @@
 const groups=[
 ['Expression lines','Botox · Korean options','Forehead lines, frown lines and crow’s feet. Ask how treatment might affect your natural expressions.'],
 ['Skin boosters','Profhilo · EXO HL · NCTF 135 HA · Hilowave · Rejuran Healer · Juvelook + Inno HA','Discuss your skin texture, hydration and what you hope to change.'],
-['Dermal fillers','Restylane','Bring up areas where you notice a change in volume or definition.'],
+['Dermal fillers','Restylane','We offer a range of dermal fillers, including Restylane. Ask about available brands and how formulations differ for the area you have in mind.'],
 ['Biostimulation','Sculptra · Radiesse · PB Serum','Ask how these options differ in purpose, timing and aftercare.'],
 ['Endolift','Face · Neck · Under the chin','Discuss the areas you want assessed and how much recovery time to plan for.'],
 ['Lifting & tightening','HIFU for face or face and neck · Ultherapy · Density · Ultherapy + Density','Compare individual and combined device treatments with your doctor.'],
-['Weight management','Mounjaro','A consultation to discuss your health history, goals and whether prescription treatment is appropriate.']]
+['Weight management','Mounjaro','A consultation to discuss your health history, goals and whether prescription treatment is appropriate.'],
+['IV Drip Therapy','IV drips','Ask about available IV drips, their ingredients and whether an infusion is appropriate for you.']]
 const fs=require('fs')
-const slugs=['expression-lines','skin-boosters','dermal-fillers','biostimulation','endolift','lifting-tightening','weight-management']
+const slugs=['expression-lines','skin-boosters','dermal-fillers','biostimulation','endolift','lifting-tightening','weight-management','iv-drip-therapy']
 const images=['profile','serum','portrait','serum','profile','device','portrait']
 const concerns=[
 ['Fine lines','fine-lines','Do lines appear only when you smile or frown, or do you also see them when your face is relaxed?','Forehead creases|Lines between the brows|Crow’s feet',[0,1]],
@@ -22,7 +23,8 @@ const questions=[
 ['What is the purpose of each product in my plan?','How soon would we review the outcome before considering another session?'],
 ['How does Endolift differ from an external device treatment?','What recovery should I plan for around the chin and neck?'],
 ['How do HIFU, Ultherapy and Density differ?','What would a combination add compared with one device alone?'],
-['What alternatives to medication should I consider?','What monitoring and long-term support would I need?']]
+['What alternatives to medication should I consider?','What monitoring and long-term support would I need?'],
+['What are the risks and alternatives for my situation?','How will I be monitored during the infusion?']]
 const nav={index:'Home',concerns:'Concerns',treatments:'Treatments',faq:'FAQ'}
 const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+' <span>↗</span></a>'
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
@@ -36,7 +38,7 @@ function page(file,title,body,active=file){
  }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=caslon1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=services2"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
@@ -44,8 +46,8 @@ function page(file,title,body,active=file){
 }
 const split=(text,img)=>'<section class="split"><div>'+text+'</div><img alt="" src="assets/'+img+'.png"></section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
-const photos=['profile','serum','portrait','vials','jaw','device','waist']
-const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health']
+const photos=['profile','serum','portrait','vials','jaw','device','waist','iv']
+const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','IV drip options and consultation']
 const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
 const scenes={
  1:['Skin Boosters','Explore injectable options for skin hydration and texture.','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 4'],
@@ -64,7 +66,7 @@ function featured(ids){
  }).join('')+'</div><div class="credit">AI-generated illustrations of treatment settings</div>'
 }
 const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
-<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment　→</em></div></a>`).join('')+'</div>'
+<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body','IV therapy'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment　→</em></div></a>`).join('')+'</div>'
 const treatments=ids=>deck(ids)
 const banner=(tag,heading,copy,picture,buttons)=>`<section class="intro">${photo(picture)}<div class="lead">${label(tag)}<h1>${heading}</h1><p>${copy}</p><div class="actions">${buttons}</div></div></section>`
 const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions →</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
@@ -75,29 +77,30 @@ page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
-page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments and weight management. Choose a category to see individual options and questions for your consultation.','mirror',plan())+
- '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern ↗</a></div>'+deck([0,1,2,3,4,5,6])+'</section>'+processBlock+faq+band('Unsure where to start?',plan()))
+page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and IV drips. Choose a category to see individual options and questions for your consultation.','mirror',plan())+
+ '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern ↗</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+processBlock+faq+band('Unsure where to start?',plan()))
 page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'profile')+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 concerns.forEach(([title,slug,desc,areas,ids],i)=>{
  page(slug,title,split('<a class="label" href="concerns.html">← All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['profile','serum','portrait','profile','serum'][i])+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
-const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro']]
+const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane','Other filler brands','Filler comparison'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['IV drip options','IV drip suitability','Infusion visit']]
 const prompts=[
  ['Which Korean product is available, and how might my expressions change?'],
  ['What changes in hydration would be realistic for my skin?','What ingredients does this formulation contain?','How would we track changes in texture?','How would you decide on the interval between visits?','Which Rejuran formulation are we discussing?','Why consider this pairing over a single product?'],
- ['Which formulation would suit the area I want to discuss?'],
+ ['Which formulation would suit the area I want to discuss?','Which other filler brands and product lines are currently available?','How do the options differ in texture, expected duration and follow-up?'],
  ['How would we decide whether to plan another session?','What alternatives should I compare for my goals?','What is the exact formulation and its intended use?'],
  ['Which part of my lower face would you assess?','How would we evaluate changes along the neck?','What factors might affect my chin profile?'],
  ['Would you assess my face alone or my neck as well?','How do you choose the area to focus on?','How does this compare with ultrasound options?','What would each device contribute to the plan?'],
- ['What are the eligibility criteria, risks and alternatives to prescription medication?']]
+ ['What are the eligibility criteria, risks and alternatives to prescription medication?'],
+ ['What is in each drip and why might it be considered?','What health conditions, allergies or medicines should I discuss first?','How long should I allow for the consultation and infusion?']]
 groups.forEach(([title,options,desc],i)=>{
  const opts=optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
  page(slugs[i],title,banner('<a href="treatments.html">← All treatments</a>',title,desc,photos[i],plan(title))+
- '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+title.toLowerCase()+'</i></h2><div class="options">'+opts+'</div></section>'+
+ '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'IV drip therapy':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div></section>'+
  '<section class="two process">'+photo(i===2?'mirror':'portrait')+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
- band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join('')),'treatments')
+ (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })
 page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+fs.readFileSync('faq.inc','utf8')+
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')

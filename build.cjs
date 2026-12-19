@@ -1,7 +1,7 @@
 const groups=[
 ['Expression lines','Botox · Korean options','Forehead lines, frown lines and crow’s feet. Ask how treatment might affect your natural expressions.'],
 ['Skin boosters','Profhilo · EXO HL · NCTF 135 HA · Hilowave · Rejuran Healer · Juvelook + Inno HA','Discuss your skin texture, hydration and what you hope to change.'],
-['Dermal fillers','Restylane','We offer a range of dermal fillers, including Restylane. Ask about available brands and how formulations differ for the area you have in mind.'],
+['Dermal fillers','Restylane','Compare Restylane, Belotero and Juvéderm. Your doctor can explain how the gels differ and help you decide whether a filler suits your goals.'],
 ['Biostimulation','Sculptra · Radiesse · PB Serum','Ask how these options differ in purpose, timing and aftercare.'],
 ['Endolift','Face · Neck · Under the chin','Discuss the areas you want assessed and how much recovery time to plan for.'],
 ['Lifting & tightening','HIFU for face or face and neck · Ultherapy · Density · Ultherapy + Density','Compare individual and combined device treatments with your doctor.'],
@@ -38,7 +38,7 @@ function page(file,title,body,active=file){
  }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=services2"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=brands3"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
@@ -47,7 +47,7 @@ function page(file,title,body,active=file){
 const split=(text,img)=>'<section class="split"><div>'+text+'</div><img alt="" src="assets/'+img+'.png"></section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
 const photos=['profile','serum','portrait','vials','jaw','device','waist','iv']
-const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','Nutrient IV drip options and consultation']
+const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Restylane, Belotero and Juvéderm','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','Nutrient IV drip options and consultation']
 const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
 const scenes={
  1:['Skin Boosters','Explore injectable options for skin hydration and texture.','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 4'],
@@ -85,7 +85,19 @@ concerns.forEach(([title,slug,desc,areas,ids],i)=>{
  page(slug,title,split('<a class="label" href="concerns.html">← All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['profile','serum','portrait','profile','serum'][i])+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
-const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane','Other filler brands','Filler comparison'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['Nutrient IV drip options','Nutrient IV drip suitability','Infusion visit']]
+const fillerBrands=[
+ ['Restylane','Galderma','restylane','Restylane Injectable Gel','Restylane is a family of hyaluronic acid gels. The original gel is used for facial folds, including the lines that run from the nose to the corners of the mouth.','https://www.restylaneusa.com/docs/Restylane-IFU'],
+ ['Belotero','Merz Aesthetics','belotero','Belotero Balance','Belotero includes hyaluronic acid fillers such as Balance. Your doctor can assess the depth of a wrinkle or fold and explain which formulation may suit it.','https://www.belotero.com/'],
+ ['Juvéderm','Allergan Aesthetics','juvederm','Juvéderm Ultra 3','The Juvéderm range includes different hyaluronic acid gels for facial volume, lip definition and wrinkles. The choice depends on the area and your goals.','https://www.juvederm.co.uk/en/qa']
+]
+const brandCards=fillerBrands.map(([name,maker,id,pack,copy,url])=>`
+<article class="brand">
+ <div class="pack"><img src="assets/${id}.jpg" alt="${pack} packaging" width="700" height="700"></div>
+ <b>${maker}</b><h3>${name}®</h3><p>${copy}</p>
+ <a class="brandInfo" href="${url}" target="_blank" rel="noopener">Product information ↗</a>
+ <a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} →</a>
+</article>`).join('')
+const optionsByType=[['Botox'],groups[1][1].split(' · '),fillerBrands.map(b=>b[0]),['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['Nutrient IV drip options','Nutrient IV drip suitability','Infusion visit']]
 const prompts=[
  ['Which Korean product is available, and how might my expressions change?'],
  ['What changes in hydration would be realistic for my skin?','What ingredients does this formulation contain?','How would we track changes in texture?','How would you decide on the interval between visits?','Which Rejuran formulation are we discussing?','Why consider this pairing over a single product?'],
@@ -96,9 +108,9 @@ const prompts=[
  ['What are the eligibility criteria, risks and alternatives to prescription medication?'],
  ['What is in each drip and why might it be considered?','What health conditions, allergies or medicines should I discuss first?','How long should I allow for the consultation and infusion?']]
 groups.forEach(([title,options,desc],i)=>{
- const opts=optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
+ const opts=i===2?brandCards:optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
  page(slugs[i],title,banner('<a href="treatments.html">← All treatments</a>',title,desc,photos[i],plan(title))+
- '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div></section>'+
+ '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+(i===2?'<p class="packNote">Packaging examples are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
  '<section class="two process">'+photo(i===2?'mirror':'portrait')+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })

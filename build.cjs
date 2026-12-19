@@ -6,7 +6,7 @@ const groups=[
 ['Endolift','Face · Neck · Under the chin','Discuss the areas you want assessed and how much recovery time to plan for.'],
 ['Lifting & tightening','HIFU for face or face and neck · Ultherapy · Density · Ultherapy + Density','Compare individual and combined device treatments with your doctor.'],
 ['Weight management','Mounjaro','A consultation to discuss your health history, goals and whether prescription treatment is appropriate.'],
-['IV Drip Therapy','IV drips','Ask about available IV drips, their ingredients and whether an infusion is appropriate for you.']]
+['Nutrient IV Drip Therapies','nutrient IV drips','Ask about available nutrient IV drips, their ingredients and whether an infusion is appropriate for you.']]
 const fs=require('fs')
 const slugs=['expression-lines','skin-boosters','dermal-fillers','biostimulation','endolift','lifting-tightening','weight-management','iv-drip-therapy']
 const images=['profile','serum','portrait','serum','profile','device','portrait']
@@ -47,7 +47,7 @@ function page(file,title,body,active=file){
 const split=(text,img)=>'<section class="split"><div>'+text+'</div><img alt="" src="assets/'+img+'.png"></section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
 const photos=['profile','serum','portrait','vials','jaw','device','waist','iv']
-const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','IV drip options and consultation']
+const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Facial contours and changes in volume','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','Nutrient IV drip options and consultation']
 const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
 const scenes={
  1:['Skin Boosters','Explore injectable options for skin hydration and texture.','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM8 15q0 3 3 4'],
@@ -77,7 +77,7 @@ page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
-page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and IV drips. Choose a category to see individual options and questions for your consultation.','mirror',plan())+
+page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.','mirror',plan())+
  '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern ↗</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+processBlock+faq+band('Unsure where to start?',plan()))
 page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'profile')+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
@@ -85,7 +85,7 @@ concerns.forEach(([title,slug,desc,areas,ids],i)=>{
  page(slug,title,split('<a class="label" href="concerns.html">← All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['profile','serum','portrait','profile','serum'][i])+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
-const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane','Other filler brands','Filler comparison'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['IV drip options','IV drip suitability','Infusion visit']]
+const optionsByType=[['Botox'],groups[1][1].split(' · '),['Restylane','Other filler brands','Filler comparison'],['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['Nutrient IV drip options','Nutrient IV drip suitability','Infusion visit']]
 const prompts=[
  ['Which Korean product is available, and how might my expressions change?'],
  ['What changes in hydration would be realistic for my skin?','What ingredients does this formulation contain?','How would we track changes in texture?','How would you decide on the interval between visits?','Which Rejuran formulation are we discussing?','Why consider this pairing over a single product?'],
@@ -98,7 +98,7 @@ const prompts=[
 groups.forEach(([title,options,desc],i)=>{
  const opts=optionsByType[i].map((name,j)=>`<article><b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`).join('')
  page(slugs[i],title,banner('<a href="treatments.html">← All treatments</a>',title,desc,photos[i],plan(title))+
- '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'IV drip therapy':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div></section>'+
+ '<section class="showcase">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div></section>'+
  '<section class="two process">'+photo(i===2?'mirror':'portrait')+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })

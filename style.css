@@ -333,3 +333,15 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
  .serviceHead:not(:has(figure)) p{grid-area:1/2;margin:0}
  .serviceHead:not(:has(figure)) .cta{grid-area:2/2;margin-top:12px}
 }
+
+.split .photo{width:100%;aspect-ratio:1;max-height:510px;border-radius:10px}
+.walking{background-image:url(assets/walking.png)}
+.story:before{inset:auto;top:50%;left:50%;translate:-50% -50%;width:max(102cqw,102cqh);height:max(102cqw,102cqh);background:url(assets/stories.png) no-repeat 0 0/300% 300%}
+.s1:before{background-position:50% 0}
+.s2:before{background-position:100% 0}
+.s3:before{background-position:0 50%}
+.s5:before{background-position:100% 50%}
+.s6:before{background-position:0 100%}
+.s7:before{background-position:50% 100%}
+.s8:before{background-position:100% 100%}
+@media(max-width:920px){.split .photo{aspect-ratio:1.45;max-height:410px}}

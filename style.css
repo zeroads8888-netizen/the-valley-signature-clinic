@@ -414,3 +414,11 @@ html[lang=zh-Hans] .cta{font-size:13px}
 html[lang=zh-Hans] p{line-height:1.9}
 @media(max-width:800px){.foot{grid-template-columns:1fr 1fr;gap:30px 6%}.brandInfoBox{grid-column:1/-1}.more,.magazine .deck{grid-template-columns:1fr;gap:12px}.foot .legal{text-align:left}.more h2{margin-bottom:6px}.reading .answer{font-size:16px}}
 img.journal{display:block;width:100%;height:auto}
+.magazine .tile{padding:0}
+.magazine .caption{padding:clamp(20px,2vw,32px)}
+.cover{display:block;overflow:hidden}
+.cover img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){
+.cover img{transition:transform .65s ease}
+.tile:is(:hover,:focus-visible) .cover img{transform:scale(1.045)}
+}

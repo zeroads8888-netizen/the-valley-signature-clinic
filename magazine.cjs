@@ -55,7 +55,7 @@ const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
  ${h('Related treatments','相关疗程')}${services[i].map(s=>'<a class="line" href="'+s+'.html">'+names[s]+'</a>').join('')}
  ${h('More from the magazine','延伸阅读')}${posts.filter(v=>v[0]!==slug).map(v=>'<a class="line" href="'+v[0]+'.html">'+tr(v[3],v[4])+'</a>').join('')}
  <a class="cta" href="consultation.html">Plan a consultation</a></section>`,'blogs')
- return `<a href="${slug}.html" class="tile" data-cat="${i}"><div class="caption"><b>0${i+1} / ${cat}</b><h3>${title}</h3><p>${desc}</p><em>${tr('Read article →','阅读全文 →')}</em></div></a>`
+ return `<a href="${slug}.html" class="tile" data-cat="${i}"><span class="cover"><img width="748" height="492" src="assets/cover-${i}.webp" loading="${i<2?'eager':'lazy'}" alt="${tr(['Vial and syringe on a stone surface','Woman examining the texture of her cheek','Doctor listening to a patient','Bride overlooking Kuala Lumpur'][i],['石面上的药瓶与注射器','女士轻触脸颊观察肤质','医生聆听顾客的面诊需求','新娘在窗前眺望吉隆坡'][i])}"></span><div class="caption"><b>0${i+1} / ${cat}</b><h3>${title}</h3><p>${desc}</p><em>${tr('Read article →','阅读全文 →')}</em></div></a>`
 }).join('')
 page('blogs','Magazine',`<section class="showcase magazine"><div class="label">The Valley Signature Clinic</div><h1>Magazine</h1><p>${tr('Practical guides to skin and aesthetic consultations in Kuala Lumpur.','吉隆坡肌肤护理与医美面诊实用指南。')}</p><div class="filters">${[tr('All articles','全部文章'),...posts.map(p=>p[1])].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')}</div><div class="deck">${cards}</div></section>`)
 }

@@ -27,7 +27,7 @@ const questions=[
 ['What are the risks and alternatives for my situation?','How will I be monitored during the infusion?']]
 const bilingual=require('./bilingual.cjs')
 const nav={index:'Home',concerns:'Concerns',treatments:'Treatments',faq:'FAQ',blogs:'Magazine'}
-const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+' <span>↗</span></a>'
+const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+'</a>'
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
 const label=t=>'<div class="label">'+t+'</div>'
 function page(file,title,body,active=file){
@@ -39,14 +39,14 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mag5"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mag6"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
 <script src="app.js?v=mag4"></script></body></html>`)
 }
 const split=(text,img)=>'<section class="split"><div>'+text+'</div>'+photo(img)+'</section>'
-const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
+const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div></a>`
 const photos=['profile','serum','story s7','vials','jaw','device','waist','iv']
 const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Restylane, Belotero and Juvéderm','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','Nutrient IV drip options and consultation']
 const photo=name=>'<div aria-hidden="true" class="photo '+name+'"></div>'
@@ -67,10 +67,10 @@ function featured(ids){
  }).join('')+'</div><div class="credit">AI-generated illustrations of treatment settings</div>'
 }
 const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
-<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body','IV therapy'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment　→</em></div></a>`).join('')+'</div>'
+<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body','IV therapy'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment</em></div></a>`).join('')+'</div>'
 const treatments=ids=>ids.map((id,n)=>row(slugs[id],groups[id][0],notes[id],n)).join('')
 const banner=(tag,heading,copy,picture,buttons)=>`<section class="intro">${photo(picture)}<div class="lead">${label(tag)}<h1>${heading}</h1><p>${copy}</p><div class="actions">${buttons}</div></div></section>`
-const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions →</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
+const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
 const processBlock=`<section class="careSteps" id="consultation-steps">
 <h2>How Your Doctor Chooses a Treatment</h2>
 <ol>
@@ -79,17 +79,17 @@ const processBlock=`<section class="careSteps" id="consultation-steps">
 <li><h3>Plan Your Follow-Up</h3><p>Agree on the next steps and when to review your progress.</p></li>
 </ol></section>`
 const band=(title,cta)=>'<section class="band"><h2>'+title+'</h2>'+cta+'</section>'
-const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+' <span>↗</span></a>').join('')
+const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+'</a>').join('')
 page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a>'+plan()+'</div>')+
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
 page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.','story s8',plan())+
- '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern ↗</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+faq+band('Unsure where to start?',plan()))
+ '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+faq+band('Unsure where to start?',plan()))
 page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'story s5')+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 concerns.forEach(([title,slug,desc,areas,ids],i)=>{
- page(slug,title,split('<a class="label" href="concerns.html">← All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['story s0','story s1','story s2','story s3','walking'][i])+
+ page(slug,title,split('<a class="label" href="concerns.html">All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['story s0','story s1','story s2','story s3','walking'][i])+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
 const fillerBrands=[
@@ -101,8 +101,8 @@ const brandCards=fillerBrands.map(([name,maker,id,pack,copy,url])=>`
 <article class="brand">
  <div class="pack"><img src="assets/${id}.jpg" alt="${pack} packaging" width="700" height="700"></div>
  <b>${maker}</b><h3>${name}®</h3><p>${copy}</p>
- <a class="brandInfo" href="${url}" target="_blank" rel="noopener">Product information ↗</a>
- <a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} →</a>
+ <a class="brandInfo" href="${url}" target="_blank" rel="noopener">Product information</a>
+ <a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name}</a>
 </article>`).join('')
 const optionsByType=[['Botox'],groups[1][1].split(' · '),fillerBrands.map(b=>b[0]),['Sculptra','Radiesse','PB Serum'],['Face','Neck','Under the chin'],['HIFU','Ultherapy','Density','Ultherapy + Density'],['Mounjaro'],['Nutrient IV drip options','Nutrient IV drip suitability','Infusion visit']]
 const prompts=[
@@ -134,13 +134,13 @@ function productImages(files,title){
 function treatmentHead(i,title,desc){
  const item=featuredProducts[i]
  const visual=item?'<figure>'+productImages(...item)+'<figcaption>'+item[1]+'</figcaption></figure>':''
- return '<section class="serviceHead"><div>'+label('<a href="treatments.html">← All treatments</a>')+'<h1>'+title+'</h1><p>'+desc+'</p>'+plan(title)+'</div>'+visual+'</section>'
+ return '<section class="serviceHead"><div>'+label('<a href="treatments.html">All treatments</a>')+'<h1>'+title+'</h1><p>'+desc+'</p>'+plan(title)+'</div>'+visual+'</section>'
 }
 function treatmentOptions(i){
  if(i===2)return brandCards
  return optionsByType[i].map((name,j)=>{
  const file=collections[i]?.[j]
- return `<article class="${file?'productOption':''}">${file?productImages(file,name):''}<b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name} ↗</a></article>`
+ return `<article class="${file?'productOption':''}">${file?productImages(file,name):''}<b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name}</a></article>`
  }).join('')
 }
 groups.forEach(([title,options,desc],i)=>{

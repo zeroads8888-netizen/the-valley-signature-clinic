@@ -40,7 +40,7 @@ const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
  tr(`0${i+1} / ${cat}`,`0${i+1} / ${cn}`);tr(cat,cn);tr(title,ct);tr(desc,cd)
  const h=(a,b)=>'<h2>'+tr(a,b)+'</h2>'
  const table=i?'':'<table><thead><tr><th>'+tr('Main concern','主要困扰')+'</th><th>'+tr('Question to ask','面诊时可以问')+'</th></tr></thead><tbody><tr><td>'+tr('Texture or dryness','肤质或干燥')+'</td><td>'+tr('What is causing it, and could skincare alone help?','原因是什么？只调整护肤方式是否足够？')+'</td></tr><tr><td>'+tr('Loss of volume','面部凹陷')+'</td><td>'+tr('Would a filler address the contour I want to change?','填充适合改善我在意的轮廓吗？')+'</td></tr></tbody></table>'
- page(slug,title,`<section class="reading"><a class="label" href="blogs.html">${tr('← Magazine','← 悦谷杂志')}</a><h1>${title}</h1>
+ page(slug,title,`<section class="reading"><a class="label" href="blogs.html">${tr('Magazine','悦谷杂志')}</a><h1>${title}</h1>
  <img class="journal" width="760" height="504" src="assets/article-${i}.webp" alt="${tr(['Open journal','Checking skin in a mirror','Consultation notes','Planning a visit'][i],['打开的笔记本','对镜观察肤质','面诊记录','安排面诊'][i])}">
  <p class="answer">${desc}</p>${h('Key takeaways','重点速读')}<ul>${[
  [['Ask for the exact product name.','先问清产品全名。'],['Describe the change in texture or shape.','说明你在意的是肤质还是轮廓。'],['Discuss risks and recovery before booking.','预约前了解风险和恢复期。']],
@@ -51,11 +51,11 @@ const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
  ${parts.map(([a,b,c,d])=>h(a,b)+'<p>'+tr(c,d)+'</p>').join('')}${table}
  ${h('Planning a visit in Kuala Lumpur','在吉隆坡安排面诊')}<p>${tr(...local[i])}</p>
  ${h('Frequently asked questions','常见问题')}${faq[i].map(([a,b,c,d])=>'<details><summary>'+tr(a,b)+'</summary><p>'+tr(c,d)+'</p></details>').join('')}
- ${h('References','参考资料')}${refs.slice(0,i?2:4).map(([n,url])=>'<a class="line" href="'+url+'">'+n+' ↗</a>').join('')}
+ ${h('References','参考资料')}${refs.slice(0,i?2:4).map(([n,url])=>'<a class="line" href="'+url+'">'+n+'</a>').join('')}
  ${h('Related treatments','相关疗程')}${services[i].map(s=>'<a class="line" href="'+s+'.html">'+names[s]+'</a>').join('')}
  ${h('More from the magazine','延伸阅读')}${posts.filter(v=>v[0]!==slug).map(v=>'<a class="line" href="'+v[0]+'.html">'+tr(v[3],v[4])+'</a>').join('')}
  <a class="cta" href="consultation.html">Plan a consultation</a></section>`,'blogs')
- return `<a href="${slug}.html" class="tile" data-cat="${i}"><span class="cover"><img width="748" height="492" src="assets/cover-${i}.webp" loading="${i<2?'eager':'lazy'}" alt="${tr(['Vial and syringe on a stone surface','Woman examining the texture of her cheek','Doctor listening to a patient','Bride overlooking Kuala Lumpur'][i],['石面上的药瓶与注射器','女士轻触脸颊观察肤质','医生聆听顾客的面诊需求','新娘在窗前眺望吉隆坡'][i])}"></span><div class="caption"><b>0${i+1} / ${cat}</b><h3>${title}</h3><p>${desc}</p><em>${tr('Read article →','阅读全文 →')}</em></div></a>`
+ return `<a href="${slug}.html" class="tile" data-cat="${i}"><span class="cover"><img width="748" height="492" src="assets/cover-${i}.webp" loading="${i<2?'eager':'lazy'}" alt="${tr(['Vial and syringe on a stone surface','Woman examining the texture of her cheek','Doctor listening to a patient','Bride overlooking Kuala Lumpur'][i],['石面上的药瓶与注射器','女士轻触脸颊观察肤质','医生聆听顾客的面诊需求','新娘在窗前眺望吉隆坡'][i])}"></span><div class="caption"><b>0${i+1} / ${cat}</b><h3>${title}</h3><p>${desc}</p><em>${tr('Read article','阅读全文')}</em></div></a>`
 }).join('')
 page('blogs','Magazine',`<section class="showcase magazine"><div class="label">The Valley Signature Clinic</div><h1>Magazine</h1><p>${tr('Practical guides to skin and aesthetic consultations in Kuala Lumpur.','吉隆坡肌肤护理与医美面诊实用指南。')}</p><div class="filters">${[tr('All articles','全部文章'),...posts.map(p=>p[1])].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')}</div><div class="deck">${cards}</div></section>`)
 }

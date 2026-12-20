@@ -38,7 +38,7 @@ function page(file,title,body,active=file){
  }
  fs.writeFileSync(file+'.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=unique9"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=consult3"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
@@ -70,7 +70,13 @@ const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'
 const treatments=ids=>ids.map((id,n)=>row(slugs[id],groups[id][0],notes[id],n)).join('')
 const banner=(tag,heading,copy,picture,buttons)=>`<section class="intro">${photo(picture)}<div class="lead">${label(tag)}<h1>${heading}</h1><p>${copy}</p><div class="actions">${buttons}</div></div></section>`
 const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions →</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
-const processBlock='<section class="two process">'+photo('mirror')+'<div>'+label('Your consultation')+'<h2>Planning your <i>visit</i></h2>'+['Share your concerns','Compare the options','Plan your next steps','Discuss follow-up'].map((t,i)=>'<details '+(i?'':'open')+'><summary><b>0'+(i+1)+'</b>'+t+'</summary><p>'+['Describe what you notice and what you would like to keep unchanged. Bring details of any past treatments.','Ask about expected changes, risks and alternatives, including the option to wait.','Discuss your schedule, recovery time and any events coming up before deciding.','Ask when to check in, what to expect after your visit and whom to contact with questions.'][i]+'</p></details>').join('')+'</div></section>'
+const processBlock=`<section class="careSteps" id="consultation-steps">
+<h2>How Your Doctor Chooses a Treatment</h2>
+<ol>
+<li><h3>Understand Your Concerns</h3><p>Tell your doctor what you’ve noticed and what you’d like to change.</p></li>
+<li><h3>Review Your Options</h3><p>Discuss how your health, goals and recovery time shape your options.</p></li>
+<li><h3>Plan Your Follow-Up</h3><p>Agree on the next steps and when to review your progress.</p></li>
+</ol></section>`
 const band=(title,cta)=>'<section class="band"><h2>'+title+'</h2>'+cta+'</section>'
 const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+' <span>↗</span></a>').join('')
 page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a>'+plan()+'</div>')+

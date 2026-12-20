@@ -345,3 +345,21 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
 .s7:before{background-position:50% 100%}
 .s8:before{background-position:100% 100%}
 @media(max-width:920px){.split .photo{aspect-ratio:1.45;max-height:410px}}
+
+/* Homepage consultation guide */
+main>section.careSteps{padding:clamp(60px,7vw,104px) max(6%,(100% - 1180px)/2);background:white;color:#2e2e2e}
+.careSteps h2{font-size:clamp(32px,2.8vw,40px);line-height:1.12;margin:0 0 clamp(36px,4.5vw,66px)}
+.careSteps ol{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,42px);list-style:none;counter-reset:step}
+.careSteps li{counter-increment:step;border-top:1px solid #b7b4af;padding-top:24px}
+.careSteps li:before{content:counter(step,decimal-leading-zero);font:40px/1.12 'Libre Caslon Text',Georgia,serif;color:#6b6b6b;letter-spacing:-.025em}
+.careSteps h3{font-size:22px;margin:36px 0 17px}
+.careSteps :is(h2,h3),.careSteps li:before{-webkit-text-stroke:.028em currentColor}
+.careSteps p{font:400 15px/1.72 Montserrat,Arial,sans-serif;margin:0;color:#686868;max-width:36ch}
+@media(max-width:900px){
+ .careSteps ol{grid-template-columns:1fr;gap:24px}
+ .careSteps li{display:grid;grid-template-columns:55px 1fr;padding-top:20px}
+ .careSteps li:before{grid-row:1/3;font-size:28px}
+ .careSteps h2{font-size:28px;line-height:1.18}
+ .careSteps h3{font-size:20px;margin:0 0 9px}
+ .careSteps p{font-size:14px;max-width:none}
+}

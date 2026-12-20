@@ -25,7 +25,8 @@ const questions=[
 ['How do HIFU, Ultherapy and Density differ?','What would a combination add compared with one device alone?'],
 ['What alternatives to medication should I consider?','What monitoring and long-term support would I need?'],
 ['What are the risks and alternatives for my situation?','How will I be monitored during the infusion?']]
-const nav={index:'Home',concerns:'Concerns',treatments:'Treatments',faq:'FAQ'}
+const bilingual=require('./bilingual.cjs')
+const nav={index:'Home',concerns:'Concerns',treatments:'Treatments',faq:'FAQ',blogs:'Magazine'}
 const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+' <span>↗</span></a>'
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
 const label=t=>'<div class="label">'+t+'</div>'
@@ -36,13 +37,13 @@ function page(file,title,body,active=file){
  const end=links.indexOf('</a>',start)+4
  links=links.slice(0,start)+'<div class="drop">'+links.slice(start,end)+'<button aria-expanded="false" aria-label="Show '+key+'">⌄</button><div class="sub">'+list.map(([name,url])=>'<a href="'+url+'.html">'+name+'</a>').join('')+'</div></div>'+links.slice(end)
  }
- fs.writeFileSync(file+'.html',`<!doctype html>
+ bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=consult3"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mag4"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
-<main>${body}</main><footer><div class="logo">THE VALLEY<small>SIGNATURE CLINIC</small></div><div><b>EXPLORE</b><a href="concerns.html">Your concerns</a><a href="treatments.html">All treatments</a></div><div><b>YOUR VISIT</b><a href="faq.html">FAQ</a><a href="consultation.html">Consultation ↗</a></div><div>© The Valley Signature Clinic</div></footer>
-<script src="app.js?v=valley2"></script></body></html>`)
+<main>${body}</main>
+<script src="app.js?v=mag4"></script></body></html>`)
 }
 const split=(text,img)=>'<section class="split"><div>'+text+'</div>'+photo(img)+'</section>'
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div><span>↗</span></a>`
@@ -153,9 +154,11 @@ page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')
 page('consultation','Consultation',split(label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p>','story s6'))
 
+require('./magazine.cjs')(page,bilingual.dict)
+bilingual.finish()
 // Each scene in a shared photo sheet has its own selector.
 const usedPhotos = new Map()
-for (const file of fs.readdirSync('.').filter(name=>name.endsWith('.html'))) {
+for (const file of fs.readdirSync('.').filter(name=>name.endsWith('.html')&&!name.startsWith('zh-'))) {
  const html=fs.readFileSync(file,'utf8')
  const keys=[...html.matchAll(/<img [^>]*src="([^"]+)"|class="photo ([^"]+)"|class="visitPhoto ([^"]+)"/g)].map(m=>m[1]||m[2]||m[3])
  if(html.includes('class="hero"')) keys.push('portrait')

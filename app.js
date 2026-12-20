@@ -1,15 +1,16 @@
 const $=s=>document.querySelector(s)
+const isZh=document.documentElement.lang==="zh-Hans"
 function draft(){
- msg.value='Hello The Valley Signature Clinic, I’d like to arrange a consultation. My interest is '+topic.value+'. Could you share your available times?'
- $('#copy').textContent='Copy enquiry'
+ msg.value=isZh?'您好，The Valley Signature Clinic，我想咨询「'+topic.selectedOptions[0].textContent+'」，请问有哪些时间可以预约？':'Hello The Valley Signature Clinic, I’d like to arrange a consultation. My interest is '+topic.value+'. Could you share your available times?'
+ $('#copy').textContent=isZh?'复制咨询信息':'Copy enquiry'
 }
 const topic=$("#topic"),msg=$("textarea")
 if(topic){topic.value=new URLSearchParams(location.search).get("topic")||"General consultation";if(!topic.value)topic.selectedIndex=0;draft()
 topic.onchange=draft
-msg.oninput=()=>$('#copy').textContent='Copy enquiry'
+msg.oninput=()=>$('#copy').textContent=isZh?'复制咨询信息':'Copy enquiry'
 $('#copy').onclick=async e=>{
- try{await navigator.clipboard.writeText(msg.value);e.target.textContent='Copied ✓'}
- catch{msg.select();e.target.textContent='Select Copy on your device'}
+ try{await navigator.clipboard.writeText(msg.value);e.target.textContent=isZh?'已复制 ✓':'Copied ✓'}
+ catch{msg.select();e.target.textContent=isZh?'请在设备上选择复制':'Select Copy on your device'}
 }
 }
 const header=$('header'),menu=$('#menu'),toggle=$('#toggle')
@@ -69,4 +70,22 @@ if('IntersectionObserver' in window){
  document.querySelectorAll('.heading,.deck .tile,.feature,.options article,.process>div,.quick>div,.band h2').forEach(el=>{
   if(el.getBoundingClientRect().top>=innerHeight)observer.observe(el)
  })
+}
+
+const languages=document.querySelector('.languages')
+function updateLanguageLinks(){
+ for(const link of languages.querySelectorAll('a')){
+  const url=new URL(link.href)
+  url.search=location.search
+  if(topic)url.searchParams.set('topic',topic.value)
+  url.hash=location.hash
+  link.href=url
+ }
+}
+languages.addEventListener('toggle',updateLanguageLinks)
+document.addEventListener('click',e=>{if(!languages.contains(e.target))languages.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&languages.open){languages.open=false;languages.querySelector('summary').focus()}})
+for(const button of document.querySelectorAll('[data-filter]'))button.onclick=()=>{
+ for(const entry of document.querySelectorAll('[data-cat]'))entry.hidden=button.dataset.filter!=='-1'&&entry.dataset.cat!==button.dataset.filter
+ for(const other of document.querySelectorAll('[data-filter]'))other.setAttribute('aria-pressed',other===button)
 }

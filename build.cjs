@@ -26,20 +26,21 @@ const questions=[
 ['What alternatives to medication should I consider?','What monitoring and long-term support would I need?'],
 ['What are the risks and alternatives for my situation?','How will I be monitored during the infusion?']]
 const bilingual=require('./bilingual.cjs')
+const guide=require('./guide.cjs')(bilingual.dict)
 const nav={index:'Home',concerns:'Concerns',treatments:'Treatments',faq:'FAQ',blogs:'Magazine'}
 const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+'</a>'
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
 const label=t=>'<div class="label">'+t+'</div>'
 function page(file,title,body,active=file){
  let links=Object.entries(nav).map(([k,v])=>'<a '+(k===active?'aria-current="page" ':'')+'href="'+k+'.html">'+v+'</a>').join('')
- for(const [key,list] of [['treatments',groups.map((g,i)=>[g[0],slugs[i]])],['concerns',concerns]]){
+ for(const [key,list] of [['treatments',[[guide.title,'directory'],...groups.map((g,i)=>[g[0],slugs[i]])]],['concerns',concerns]]){
  const start=links.lastIndexOf('<a ',links.indexOf(key+'.html'))
  const end=links.indexOf('</a>',start)+4
  links=links.slice(0,start)+'<div class="drop">'+links.slice(start,end)+'<button aria-expanded="false" aria-label="Show '+key+'">⌄</button><div class="sub">'+list.map(([name,url])=>'<a href="'+url+'.html">'+name+'</a>').join('')+'</div></div>'+links.slice(end)
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mag7"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=guide1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
@@ -84,7 +85,7 @@ page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
-page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.','story s8',plan())+
+page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.','story s8',guide.directory)+
  '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+faq+band('Unsure where to start?',plan()))
 page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'story s5')+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
@@ -98,7 +99,7 @@ const fillerBrands=[
  ['Juvéderm','Allergan Aesthetics','juvederm','Juvéderm Ultra 3','The Juvéderm range includes different hyaluronic acid gels for facial volume, lip definition and wrinkles. The choice depends on the area and your goals.','https://www.juvederm.co.uk/en/qa']
 ]
 const brandCards=fillerBrands.map(([name,maker,id,pack,copy,url])=>`
-<article class="brand">
+<article class="brand" id="${id}">
  <div class="pack"><img src="assets/${id}.jpg" alt="${pack} packaging" width="700" height="700"></div>
  <b>${maker}</b><h3>${name}®</h3><p>${copy}</p>
  <a class="brandInfo" href="${url}" target="_blank" rel="noopener">Product information</a>
@@ -145,7 +146,7 @@ function treatmentOptions(i){
 }
 groups.forEach(([title,options,desc],i)=>{
  const opts=treatmentOptions(i)
- page(slugs[i],title,treatmentHead(i,title,desc)+
+ page(slugs[i],title,treatmentHead(i,title,desc)+guide.related(i)+
  '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
  '<section class="two process">'+'<figure class="visit"><div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div><figcaption>'+visitText[i]+' · AI illustration</figcaption></figure>'+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
@@ -155,6 +156,7 @@ page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently
 page('consultation','Consultation',split(label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p>','story s6'))
 
 require('./magazine.cjs')(page,bilingual.dict)
+guide.render(page)
 bilingual.finish()
 // Each scene in a shared photo sheet has its own selector.
 const usedPhotos = new Map()

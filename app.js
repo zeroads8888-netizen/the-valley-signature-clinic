@@ -89,3 +89,19 @@ for(const button of document.querySelectorAll('[data-filter]'))button.onclick=()
  for(const entry of document.querySelectorAll('[data-cat]'))entry.hidden=button.dataset.filter!=='-1'&&entry.dataset.cat!==button.dataset.filter
  for(const other of document.querySelectorAll('[data-filter]'))other.setAttribute('aria-pressed',other===button)
 }
+
+const lookup=document.getElementById('lookup')
+if(lookup){
+ const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s.·-]/g,'')
+ const filterGuide=()=>{
+  const query=normal(lookup.value)
+  let any=false
+  for(const a of document.querySelectorAll('#matches a')){
+   a.hidden=!query||!normal(a.dataset.key).includes(query)
+   if(!a.hidden)any=true
+  }
+  document.querySelector('#matches p').hidden=!query||any
+ }
+ lookup.addEventListener('input',filterGuide)
+ window.addEventListener('pageshow',filterGuide)
+}

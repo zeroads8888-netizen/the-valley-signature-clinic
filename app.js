@@ -60,15 +60,22 @@ function scrollHeader(){
 }
 addEventListener('scroll',scrollHeader,{passive:true})
 scrollHeader()
-if('IntersectionObserver' in window){
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    entry.target.classList.add('arrive')
    observer.unobserve(entry.target)
   }
  })
- document.querySelectorAll('.heading,.deck .tile,.feature,.options article,.process>div,.quick>div,.band h2').forEach(el=>{
-  if(el.getBoundingClientRect().top>=innerHeight)observer.observe(el)
+ const rows=new Map()
+ document.querySelectorAll('.heading,.deck .tile,.feature,.options article,.process>div,.quick>div,.band h2,.careSteps li,.guideGrid article,.guideNav a,.more>div,.reading h2,#concerns .grid a,.serviceOptions h2').forEach(el=>{
+  const rect=el.getBoundingClientRect()
+  if(rect.top<innerHeight||!rect.width)return
+  const row=Math.round(rect.top)
+  const order=rows.get(row)||0
+  rows.set(row,order+1)
+  el.style.setProperty('--delay',Math.min(order,3)*70+'ms')
+  observer.observe(el)
  })
 }
 

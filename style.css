@@ -12,7 +12,7 @@ nav a:hover,footer a:hover,i,b,#list button{color:var(--gold)}
 .cta{background:#936d3e;color:white;padding:0 27px;height:49px;gap:18px;font:11px Arial;text-transform:uppercase;letter-spacing:1.65px;width:max-content;transition:.25s}
 .cta:hover{background:#644724}span{font-size:20px}#toggle{display:none}
 section{padding:85px 7%}
-.hero{display:flex;align-items:center;min-height:clamp(550px,46vw,860px);background:linear-gradient(90deg,var(--cream) 31%,transparent 60%),url(assets/portrait.webp) right center/70% auto no-repeat;padding-block:60px}
+.hero{display:flex;align-items:center;min-height:clamp(550px,46vw,860px);background:linear-gradient(90deg,var(--cream) 31%,transparent 60%),url(assets/reception.webp) right center/70% auto no-repeat;padding-block:60px}
 .label{color:var(--gold);font:11px Arial;letter-spacing:3px;text-transform:uppercase;gap:15px}
 .label:before{content:'';width:42px;height:1px;background:#bd996e}
 h1,h2{font:normal clamp(65px,6.6vw,136px)/.99 Valley;letter-spacing:-.045em;margin:30px 0 24px}
@@ -45,13 +45,13 @@ dialog p{font-size:13px;margin-bottom:0}
 @media(max-width:1180px){.hero{background-size:100% 100%,auto 100%;background-position:center,right -8vw center}.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:920px){
 header{position:relative;padding:18px 5%}#toggle{display:block;font-size:22px}nav{display:none}nav.show{display:grid;position:absolute;top:100%;left:0;background:var(--cream);width:100%;padding:25px;gap:24px;z-index:2}
-.hero{background-position:center,left 25vw center;background-image:linear-gradient(90deg,var(--cream) 33%,transparent 72%),url(assets/portrait.webp)}
+.hero{background-position:center,left 25vw center;background-image:linear-gradient(90deg,var(--cream) 33%,transparent 72%),url(assets/reception.webp)}
 h1{font-size:7vw}#treatments{display:block}aside img{max-height:320px;object-fit:cover}}
 @media(max-width:700px){
 .logo{font-size:17px;letter-spacing:1px}small{font-size:7px;letter-spacing:1.8px}
 header .cta{padding:0 12px;height:36px;font-size:9px;letter-spacing:.7px}header span{display:none}
 section,#concerns{padding:50px 6%}
-.hero{background:linear-gradient(0deg,var(--cream) 0%,transparent 30%) center top/100% 78vw no-repeat,url(assets/portrait.webp) 65% top/auto 78vw no-repeat;padding-top:73vw;min-height:0}
+.hero{background:linear-gradient(0deg,var(--cream) 0%,transparent 30%) center top/100% 78vw no-repeat,url(assets/reception.webp) 65% top/auto 78vw no-repeat;padding-top:73vw;min-height:0}
 h1{font-size:12vw;margin:18px 0}.hero p{max-width:none;font-size:15px;margin-bottom:22px}
 .label{font-size:10px;letter-spacing:2px}
 .grid{grid-template-columns:1fr;gap:6px}.grid a{padding:14px 18px}
@@ -169,7 +169,7 @@ article{padding:24px}
 @media(min-width:701px){
 header,footer,main>section:not(#faq){padding-inline:max(6%,(100% - 1220px)/2)}
 .hero{min-height:clamp(410px,35vw,540px);padding-block:45px;background:none;position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;background:url(assets/portrait.webp) center 42%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+.hero:before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;background:url(assets/reception.webp) center 42%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 37%)}
 .hero>div{width:56%}
 .hero .cta{margin-right:5px}
 }
@@ -184,7 +184,7 @@ header{padding:13px 4%}
 header .cta{padding:0 10px;font-size:9px;height:34px}
 .hero{padding-top:min(58vw,300px);min-height:0}
 .hero{position:relative;isolation:isolate;background:none}
-.hero:before{content:"";position:absolute;inset:0 0 auto;height:min(64vw,330px);background:url(assets/portrait.webp) center 38%/cover;mask-image:linear-gradient(#000 62%,transparent);z-index:-1}
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:min(64vw,330px);background:url(assets/reception.webp) center 38%/cover;mask-image:linear-gradient(#000 62%,transparent);z-index:-1}
 h1,main>section:not(.hero) h1{font-size:clamp(33px,9.2vw,42px);margin:12px 0 16px}
 h2,.heading h2,.band h2{font-size:30px}
 h3,summary,.row,.point{font-size:22px}
@@ -548,4 +548,9 @@ html:lang(en) .hero+.showcase h2{text-transform:capitalize}
  .hero+.showcase .feature .cue,.hero+.showcase .feature .tile:hover .cue{inset:18px 18px auto auto;transform:none;opacity:1;font-size:0;gap:0}
  .hero+.showcase .cue svg{border-radius:50%;height:44px;width:44px;padding:10px}
  .hero+.showcase .feature .caption{padding:21px}
+}
+.hero .sceneNote{position:absolute;right:18px;bottom:12px;color:#fff;background:#29241d99;padding:4px 8px;border-radius:3px;font:500 10px Montserrat,Arial,sans-serif}
+@media(max-width:700px){
+ main .hero:before{mask-image:linear-gradient(black 57%,#000e 65%,#0006 83%,transparent)}
+ .hero .sceneNote{top:12px;right:12px;bottom:auto;font-size:9px}
 }

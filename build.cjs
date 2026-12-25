@@ -40,7 +40,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mobile4"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=lobby1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
@@ -163,7 +163,7 @@ const usedPhotos = new Map()
 for (const file of fs.readdirSync('.').filter(name=>name.endsWith('.html')&&!name.startsWith('zh-'))) {
  const html=fs.readFileSync(file,'utf8')
  const keys=[...html.matchAll(/<img [^>]*src="([^"]+)"|class="photo ([^"]+)"|class="visitPhoto ([^"]+)"/g)].map(m=>m[1]||m[2]||m[3])
- if(html.includes('class="hero"')) keys.push('portrait')
+ if(html.includes('class="hero"')) keys.push('reception')
  for(const key of keys){
   if(usedPhotos.has(key))throw new Error('Duplicate photo '+key+' in '+usedPhotos.get(key)+' and '+file)
   usedPhotos.set(key,file)

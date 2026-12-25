@@ -36,24 +36,57 @@ const local=[
  ['Before travelling from Bangsar or elsewhere in the Klang Valley, confirm the branch, consultation language and doctor’s name. Check the Ministry of Health register linked below.','从孟沙（Bangsar）或巴生谷其他地区出发前，先确认分店、面诊语言和医生姓名。可通过下方卫生部链接查询执业资料。'],
  ['If you are visiting Kuala Lumpur from overseas, share your flight dates and ask who to contact after returning home. Leave room for a review before departure.','如果你从海外来吉隆坡，记得说明航班日期，确认回国后可以联络谁，并在离境前预留复诊时间。']]
 function tr(en,cn){dict[en]=cn;return en}
-const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
- tr(`0${i+1} / ${cat}`,`0${i+1} / ${cn}`);tr(cat,cn);tr(title,ct);tr(desc,cd)
- const h=(a,b)=>'<h2>'+tr(a,b)+'</h2>'
- const table=i?'':'<table><thead><tr><th>'+tr('Main concern','主要困扰')+'</th><th>'+tr('Question to ask','面诊时可以问')+'</th></tr></thead><tbody><tr><td>'+tr('Texture or dryness','肤质或干燥')+'</td><td>'+tr('What is causing it, and could skincare alone help?','原因是什么？只调整护肤方式是否足够？')+'</td></tr><tr><td>'+tr('Loss of volume','面部凹陷')+'</td><td>'+tr('Would a filler address the contour I want to change?','填充适合改善我在意的轮廓吗？')+'</td></tr></tbody></table>'
- page(slug,title,opening(`<img class="journal" width="760" height="504" src="assets/article-${i}.webp" alt="${tr(['Open journal','Checking skin in a mirror','Consultation notes','Planning a visit'][i],['打开的笔记本','对镜观察肤质','面诊记录','安排面诊'][i])}">`,`<a class="label" href="blogs.html">${tr('Magazine','悦谷杂志')}</a><h1>${title}</h1><p>${desc}</p>`)+`<section class="reading">${h('Key takeaways','重点速读')}<ul>${[
+const issues=require('./issues.cjs')
+const tips=[
  [['Ask for the exact product name.','先问清产品全名。'],['Describe the change in texture or shape.','说明你在意的是肤质还是轮廓。'],['Discuss risks and recovery before booking.','预约前了解风险和恢复期。']],
  [['Note where you notice the change.','记录出现变化的位置。'],['Compare photos in similar light.','在相近光线下对比照片。'],['List recent changes to your routine.','列出最近调整过的护肤步骤。']],
  [['Pick one priority for the visit.','选一个最想解决的问题。'],['Bring treatment dates and medication names.','带上疗程日期和药物名称。'],['Ask about alternatives and follow-up.','询问其他选择和复诊安排。']],
  [['Include travel and rehearsal dates.','把行程和彩排日期也记下来。'],['Allow time for a review.','预留复诊时间。'],['Consider waiting until after the event.','时间紧的话，可考虑活动后再做。']]
- ][i].map(([a,b])=>'<li>'+tr(a,b)+'</li>').join('')}</ul>
+ ]
+for(const item of issues){
+ posts.push(item.post);faq.push(item.faq);local.push(item.local);services.push(item.services);tips.push(item.tips)
+}
+for(const slug of new Set(services.flat())){
+ if(names[slug])continue
+ const heading=pre=>require('fs').readFileSync(pre+slug+'.html','utf8').match(/<h1>(.*?)<\/h1>/s)[1].replace(/<[^>]+>/g,'')
+ names[slug]=tr(heading(''),heading('zh-'))
+}
+const mag=tr('Magazine','悦谷杂志')
+const crumbs=detail=>`<div class="crumb"><a href="index.html">${tr('Home','首页')}</a> / ${detail?'<a href="blogs.html">'+mag+'</a>':mag}</div>`
+const date=i=>i<4?'2026-12-20':issues[i-4].date
+const order=posts.map((_,i)=>i).sort((a,b)=>date(b).localeCompare(date(a)))
+const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
+ tr(cat,cn);tr(title,ct);tr(desc,cd)
+ const minutes=Math.max(1,Math.ceil(JSON.stringify([desc,parts,faq[i],tips[i],local[i]]).match(/[a-z]+/ig).length/220))
+ const meta=`<div class="byline"><time datetime="${date(i)}">${date(i)}</time> · <span>${tr(minutes+' min read','阅读约 '+minutes+' 分钟')}</span></div>`
+ const image=cover=>{
+ const src=i<4?(cover?'cover-':'article-')+i:'issues/'+(i-4+(cover?0:6))
+ const size=i<4?(cover?[748,492]:[760,504]):[408,304]
+ return `<img width="${size[0]}" height="${size[1]}" src="assets/${src}.webp" loading="${cover?'lazy':'eager'}" alt="${title}">`
+ }
+ const h=(a,b)=>'<h2>'+tr(a,b)+'</h2>'
+  const table=i?'':'<table><thead><tr><th>'+tr('Main concern','主要困扰')+'</th><th>'+tr('Question to ask','面诊时可以问')+'</th></tr></thead><tbody><tr><td>'+tr('Texture or dryness','肤质或干燥')+'</td><td>'+tr('What is causing it, and could skincare alone help?','原因是什么？只调整护肤方式是否足够？')+'</td></tr><tr><td>'+tr('Loss of volume','面部凹陷')+'</td><td>'+tr('Would a filler address the contour I want to change?','填充适合改善我在意的轮廓吗？')+'</td></tr></tbody></table>'
+ const links=services[i].map(s=>'<a href="'+s+'.html">'+names[s]+'</a>').join('')
+ const reading=order.filter(j=>j!==i)
+ const picks=([[1,6,2],[7,4,6],[0,3,8],[9,2,7],[6,7,1],[2,0,3],[4,1,7],[1,4,2],[2,1,3],[3,4,2]][i]||reading.slice(0,3))
+ page(slug,title,`<section class="issue"><div class="issueHead">${crumbs(true)}<h1>${title}</h1>${meta}</div><figure>${image(false)}</figure><div class="tags"><b>${tr('Topics','关键词')}</b>${links}</div><p class="introText">${desc}</p></section><section class="reading numbered">${h('Key takeaways','重点速读')}<ul>${tips[i].map(([a,b])=>'<li>'+tr(a,b)+'</li>').join('')}</ul>
  ${parts.map(([a,b,c,d])=>h(a,b)+'<p>'+tr(c,d)+'</p>').join('')}${table}
  ${h('Planning a visit in Kuala Lumpur','在吉隆坡安排面诊')}<p>${tr(...local[i])}</p>
  ${h('Frequently asked questions','常见问题')}${faq[i].map(([a,b,c,d])=>'<details><summary>'+tr(a,b)+'</summary><p>'+tr(c,d)+'</p></details>').join('')}
- ${h('References','参考资料')}${refs.slice(0,i?2:4).map(([n,url])=>'<a class="line" href="'+url+'">'+n+'</a>').join('')}
- ${h('Related treatments','相关疗程')}${services[i].map(s=>'<a class="line" href="'+s+'.html">'+names[s]+'</a>').join('')}
- ${h('More from the magazine','延伸阅读')}${posts.filter(v=>v[0]!==slug).map(v=>'<a class="line" href="'+v[0]+'.html">'+tr(v[3],v[4])+'</a>').join('')}
+ ${h('References','参考资料')}${(issues[i-4]?.refs||refs.slice(0,i?2:4)).map(([n,url])=>'<a class="line" href="'+url+'">'+n+'</a>').join('')}
+ ${h('Related guides and treatments','相关指南与疗程')}${services[i].map(s=>'<a class="line" href="'+s+'.html">'+names[s]+'</a>').join('')}
+ ${h('More from the magazine','延伸阅读')}${picks.map(j=>posts[j]).map(v=>'<a class="line" href="'+v[0]+'.html">'+tr(v[3],v[4])+'</a>').join('')}
  <a class="cta" href="consultation.html">Plan a consultation</a></section>`,'blogs')
- return `<a href="${slug}.html" class="tile" data-cat="${i}"><span class="cover"><img width="748" height="492" src="assets/cover-${i}.webp" loading="${i<2?'eager':'lazy'}" alt="${tr(['Vial and syringe on a stone surface','Woman examining the texture of her cheek','Doctor listening to a patient','Bride overlooking Kuala Lumpur'][i],['石面上的药瓶与注射器','女士轻触脸颊观察肤质','医生聆听顾客的面诊需求','新娘在窗前眺望吉隆坡'][i])}"></span><div class="caption"><b>0${i+1} / ${cat}</b><h3>${title}</h3><p>${desc}</p><em>${tr('Read article','阅读全文')}</em></div></a>`
+ return `<a href="${slug}.html" class="storyLink" data-cat="${[1,1,0,0,1,2,1,1,2,2][i]??0}"><span>${image(true)}</span>${meta}<h3>${title}</h3><p>${desc}</p></a>`
+})
+const questions=[[2,0],[0,0],[3,0]].map(([i,j])=>{
+ const [,,c,d]=faq[i][j]
+ const [a,b]=({2:['Can I discuss more than one concern at my first visit?','初次面诊能谈几个不同的问题吗？'],0:['Can skin boosters and fillers both contain hyaluronic acid?','水光针和填充剂都可能含玻尿酸吗？'],3:['When should I mention an upcoming trip?','什么时候要告诉医生接下来的旅行计划？']})[i]
+ return `<details><summary>${tr(a,b)}</summary><p>${tr(c,d)}</p></details>`
 }).join('')
-page('blogs','Magazine',opening(19,`<div class="label">The Valley Signature Clinic</div><h1>Magazine</h1><p>${tr('Practical guides to skin and aesthetic consultations in Kuala Lumpur.','吉隆坡肌肤护理与医美面诊实用指南。')}</p>`)+`<section class="showcase magazine"><div class="filters">${[tr('All articles','全部文章'),...posts.map(p=>p[1])].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')}</div><div class="deck">${cards}</div></section>`)
+const picks=[0,6,9].map(i=>'<a href="'+posts[i][0]+'.html">'+posts[i][3]+'</a>').join('')
+const filters=[tr('All articles','全部文章'),tr('Planning a visit','面诊准备'),tr('Skin & injectables','肌肤与注射'),tr('Body & hair','身体与毛发')].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(!i)+'">'+v+'</button>').join('')
+page('blogs','Magazine',`<section class="journalLead">${crumbs(false)}<h1>Magazine</h1><p>${tr('What’s the difference between a dark mark and a scar? Can you plan laser hair removal around a beach holiday? Explore skin, face and body care through questions worth asking before a consultation in Kuala Lumpur.','痘印和痘疤有什么不同？去海岛旅行前适合做激光脱毛吗？从日常疑问开始，了解肌肤、面部和身体护理，为吉隆坡的面诊做好准备。')}</p></section>
+<section class="journalList"><div class="journalStart"><div><h2>${tr('Three questions before your KL consultation','吉隆坡面诊前的三个问题')}</h2>${questions}</div><div><h2>${tr('Editor’s picks','编辑精选')}</h2>${picks}</div></div>
+<h2>${tr('Latest articles','最新文章')}</h2><div class="filters">${filters}</div><div class="articleGrid">${order.map(i=>cards[i]).join('')}</div></section>`)
 }

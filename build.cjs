@@ -32,6 +32,7 @@ const link=(file,label)=>'<a class="cta" href="'+file+'">'+label+'</a>'
 const plan=(t='')=>link('consultation.html'+(t?'?topic='+encodeURIComponent(t):''),'Plan a consultation')
 const label=t=>'<div class="label">'+t+'</div>'
 function page(file,title,body,active=file){
+ if(active==='treatments'&&file!=='treatments')body+=explore.related(file)
  let links=Object.entries(nav).map(([k,v])=>'<a '+(k===active?'aria-current="page" ':'')+'href="'+k+'.html">'+v+'</a>').join('')
  for(const [key,list] of [['treatments',[[guide.title,'directory'],...groups.map((g,i)=>[g[0],slugs[i]])]],['concerns',concerns]]){
  const start=links.lastIndexOf('<a ',links.indexOf(key+'.html'))
@@ -40,7 +41,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=concern1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=studio1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>

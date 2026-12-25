@@ -719,3 +719,31 @@ main>section.topicSection,main>section.otherTopics,main>section#services{
 .findCare{width:90%}
 .findCare .cta{width:100%}
 }
+.studioCard{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:11px;border:1px solid #cfcdc9;background:#f9f8f6;color:#302f2d;transition:box-shadow .3s,transform .3s}
+.studioCard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.studioCard>div{display:flex;flex-direction:column;flex:1;padding:clamp(12px,1.4vw,22px);gap:13px}
+.studioCard svg{width:23px;height:23px;stroke:#a18769;stroke-width:1.35;stroke-linecap:round;fill:none}
+.studioCard h3{margin:0;font-size:clamp(18px,1.65vw,24px);line-height:1.18;letter-spacing:-.025em;overflow-wrap:anywhere}
+.studioCard p,.studioCard .examples{font-size:14px;line-height:1.6;margin:0;color:#595856}
+.studioCard .examples{margin-top:auto;border-top:1px solid #d5d3ce;padding-top:12px;min-height:6.4em;color:#363532}
+.studioCard small,.studioCard span{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.08em;font-weight:600}
+.studioCard small{margin-bottom:6px;color:#666}
+.studioCard span{display:grid;place-items:center;min-height:44px;border:1px solid #aaa8a3;border-radius:4px;letter-spacing:.04em;font-size:11px;transition:background .25s,color .25s}
+.studioCard:is(:hover,:focus-visible) span{background:#2e2e2e;color:white}
+.studioCard:focus-visible{outline:2px solid #333;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.studioCard:hover{transform:translateY(-3px);box-shadow:0 10px 25px #29282615}}
+main>section.studioMore{padding:clamp(40px,6vw,82px) max(4.6%,(100% - 960px)/2);border-top:1px solid #bab9b6}
+.studioMore>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin:28px 0;max-width:720px}
+.studioMore .studioCard{background:transparent;border:0;border-radius:0}
+.studioMore img{border-radius:11px}
+.studioMore .studioCard>div{padding:14px 2px 2px}
+.studioMore span{margin-top:auto}
+@media(max-width:720px){
+.serviceCards.studioGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.studioCard>div{padding:clamp(8px,3vw,14px);gap:11px}
+.studioCard h3{font-size:clamp(15px,4.5vw,21px)}
+.studioCard p,.studioCard .examples{font-size:clamp(12px,3.3vw,14px);overflow-wrap:anywhere}
+.studioCard small{font-size:9px;letter-spacing:.03em}
+.studioCard span{font-size:clamp(9px,2.6vw,11px)}
+.studioMore>.cta{width:100%}
+}

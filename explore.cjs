@@ -45,22 +45,29 @@ module.exports = dict => {
  const secondary=`<section class="otherTopics"><h2>${tr('More Concerns','更多困扰')}</h2><div class="topicBar">${extra.map(([id,a,b])=>`<button type="button" aria-expanded="false" aria-controls="${id}"><strong>${tr(a,b)}</strong><span>${tr('Show more','查看更多')}</span><span>${tr('Show less','收起')}</span></button>`).join('')}</div>${extra.map(([id,,,items])=>`<div class="topicPanel" id="${id}">${list(items)}</div>`).join('')}</section>`
  const categories=[['All','全部'],['Injectables','注射'],['Devices','仪器'],['Skin','肌肤'],['Body','身体'],['Hair','毛发'],['Wellness','健康']]
  const services=[
- [24,1,'Anti-Wrinkle Injections','除皱注射','Botox · Allergan','Botox · Allergan','expression-lines'],
- [25,1,'Dermal Fillers','面部填充','Restylane · Belotero · Juvéderm','Restylane · Belotero · Juvéderm','dermal-fillers'],
- [26,1,'Skin Boosters','水光疗程','Profhilo · Rejuran · NCTF','Profhilo · Rejuran · NCTF','skin-boosters'],
- [27,1,'Collagen Stimulators','胶原刺激疗程','Sculptra · Radiesse · Linerase','Sculptra · Radiesse · Linerase','biostimulation'],
- [28,2,'Lifting & Tightening','提拉紧致','HIFU · Ultherapy · Density','HIFU · Ultherapy · Density','lifting-tightening'],
- [29,2,'Laser & Light','激光与光疗','Pico · Carbon · CO₂','皮秒 · 碳粉 · 二氧化碳','laser-guide'],
- [30,3,'Acne & Scar Care','痘痘与疤痕护理','Peels · Scar subcision','换肤 · 皮下剥离','skin-procedures'],
- [31,4,'Body Contouring','身体塑形','Clatuu · Endolift Body','Clatuu · Endolift 身体','contour-guide'],
- [32,5,'Hair Restoration','植发与头皮护理','FUE · PRP · PRF','FUE · PRP · PRF','hair-scalp'],
- [33,3,'Medical Facials','医学面部护理','Hydrafacial · BMEDI','Hydrafacial · BMEDI','facial-care'],
- [34,6,'IV Drip & Wellness','营养点滴与健康','Nutrient infusion guide','营养点滴指南','iv-drip-therapy'],
- [35,5,'Hair Removal','脱毛','Face · Underarms · Legs','脸部 · 腋下 · 腿部','hair-removal']
+ [24,1,'Anti-Wrinkle Injections','除皱注射','Botox · Allergan','Botox · Allergan','expression-lines','Explore options for lines that appear with facial movement.', '了解做表情时出现的细纹和注射选择。'],
+ [36,2,'RF Microneedling','射频微针','BTL EXION','BTL EXION','exion-guide','Compare RF handpieces and tips for skin texture concerns.', '了解射频手柄、探头与肤质评估。'],
+ [29,2,'Laser & Light','激光与光疗','Pico · Carbon · CO₂','皮秒 · 碳粉 · 二氧化碳','laser-guide','Compare laser options for uneven tone and texture.', '比较针对肤色和肤质的激光项目。'],
+ [28,2,'Lifting & Tightening','提拉紧致','HIFU · Ultherapy · Density','HIFU · Ultherapy · Density','lifting-tightening','Explore ultrasound and radiofrequency for the face and neck.', '了解面部与颈部的超声波及射频项目。'],
+ [25,1,'Dermal Fillers','面部填充','Restylane · Belotero · Juvéderm','Restylane · Belotero · Juvéderm','dermal-fillers','Compare filler ranges by facial area and volume goals.', '按部位与饱满度需求比较填充系列。'],
+ [26,1,'Skin Boosters','水光疗程','Profhilo · Rejuran · NCTF','Profhilo · Rejuran · NCTF','skin-boosters','Browse injectable options for hydration and texture.', '了解水润度与肤质相关的注射项目。'],
+ [27,1,'Collagen Stimulators','胶原刺激疗程','Sculptra · Radiesse · Linerase','Sculptra · Radiesse · Linerase','biostimulation','Compare products and how changes are reviewed over time.', '了解不同产品与后续评估安排。'],
+ [30,3,'Acne & Scar Care','痘痘与疤痕护理','Peels · Scar subcision','换肤 · 皮下剥离','skin-procedures','Explore care for active spots and indented scars.', '了解发炎痘痘与凹陷痘疤的护理。'],
+ [31,4,'Body Contouring','身体塑形','Clatuu · Endolift Body','Clatuu · Endolift 身体','contour-guide','Compare cooling and energy devices by body area.', '按身体部位比较冷冻与能量仪器。'],
+ [32,5,'Hair Restoration','植发与头皮护理','FUE · PRP · PRF','FUE · PRP · PRF','hair-scalp','Explore scalp care and hair transplant options.', '了解头皮护理与毛发移植。'],
+ [33,3,'Medical Facials','医学面部护理','Hydrafacial · BMEDI','Hydrafacial · BMEDI','facial-care','Compare cleansing and hydration sessions.', '比较清洁和补水护理。'],
+ [34,6,'IV Drip & Wellness','营养点滴与健康','Nutrient infusion guide','营养点滴指南','iv-drip-therapy','Review infusion options and health checks before a visit.', '了解点滴项目与事前健康评估。'],
+ [35,5,'Hair Removal','脱毛','Face · Underarms · Legs','脸部 · 腋下 · 腿部','hair-removal','Browse by body area and plan around sun exposure.', '按部位查看脱毛项目和防晒安排。'],
+ [37,2,'Endolift','Endolift','Face · Neck · Chin','面部 · 颈部 · 下巴','endolift','Explore fibre laser treatment areas along the lower face.', '查看下半脸的光纤激光项目。'],
+ [38,4,'Weight Management','体重管理','Medical review','医学评估','weight-management','Discuss weight history and medical options.', '了解体重变化及医学评估。'],
+ [39,3,'Pigmentation & Threads','色素与埋线','PCL · Aptos','PCL · Aptos','pigment-threads','Browse pigment care and thread procedures separately.', '分别了解色素护理与埋线项目。'],
+ [40,6,'Health Screening','健康筛查','Blood tests','血液检查','screening-care','Check test options and preparation before your visit.', '了解检测项目和到诊前准备。'],
+ [41,3,'Skincare','居家护理','Skincare','居家护理','skincare-guide','Browse cleansers, masks and moisturisers.', '查看洁面、面膜与保湿产品。'],
+ [42,3,'Mizulab Serums','Mizulab 精华','Mizulab','Mizulab','mizulab-guide','Compare serum ingredients for your daily routine.', '比较日常护理精华的成分。']
  ]
  const filters=categories.map(([a,b],i)=>`<button type="button" data-group="${i}" aria-pressed="${!i}">${tr(a,b)}</button>`).join('')
- const cards=services.map(([id,g,a,b,c,d,s])=>`<a class="serviceCard" data-service="${g}" href="${url(s)}">${img(id)}<h3>${tr(a,b)}</h3><p>${tr(c,d)}</p></a>`).join('')
- const links=[['endolift','Endolift','Endolift',2],['weight-management','Weight Management','体重管理',4],['exion-guide','BTL EXION','BTL EXION',2],['pigment-threads','Pigmentation & Threads','色素与埋线',3],['screening-care','Health Screening','健康筛查',6]]
- const servicesHTML=`<section id="services"><h2>${tr('Explore Treatments','探索疗程')}</h2><div class="serviceTabs" role="group" aria-label="${tr('Filter treatments','筛选疗程')}">${filters}</div><div class="serviceCards">${cards}</div><div class="serviceLinks">${links.map(([s,a,b,g])=>`<a class="line" data-service="${g}" href="${url(s)}">${tr(a,b)}</a>`).join('')}</div><div class="retail" data-service="3"><img width="1536" height="1024" loading="lazy" src="assets/serum.webp" alt=""><div><h2>${tr('Skincare & Products','居家护肤与产品')}</h2><a class="line" href="skincare-guide.html">${tr('Cleansers, masks and moisturisers','洁面、面膜与保湿产品')}</a><a class="line" href="mizulab-guide.html">${tr('Mizulab Serums','Mizulab 精华')}</a></div></div></section>`
- return {entries:topics.flatMap(g=>g[3]),topics:major+secondary,services:servicesHTML}
+ const {cards,related}=require('./studio.cjs')(services,tr)
+ const links=[['screening-care','Health Screening','健康筛查',6]]
+ const servicesHTML=`<section id="services"><h2>${tr('Explore Treatments','探索疗程')}</h2><div class="serviceTabs" role="group" aria-label="${tr('Filter treatments','筛选疗程')}">${filters}</div><div class="serviceCards studioGrid">${cards}</div><div class="serviceLinks">${links.map(([s,a,b,g])=>`<a class="line" data-service="${g}" href="${url(s)}">${tr(a,b)}</a>`).join('')}</div><div class="retail" data-service="3"><img width="1536" height="1024" loading="lazy" src="assets/serum.webp" alt=""><div><h2>${tr('Skincare & Products','居家护肤与产品')}</h2><a class="line" href="skincare-guide.html">${tr('Cleansers, masks and moisturisers','洁面、面膜与保湿产品')}</a><a class="line" href="mizulab-guide.html">${tr('Mizulab Serums','Mizulab 精华')}</a></div></div></section>`
+ return {related,entries:topics.flatMap(g=>g[3]),topics:major+secondary,services:servicesHTML}
 }

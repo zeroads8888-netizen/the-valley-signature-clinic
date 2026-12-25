@@ -39,9 +39,9 @@ module.exports=dict=>{
  sections.forEach((s,i)=>{
  const cards=s.items.map(x=>`<article id="item-${x.id}"><figure><img src="assets/guide/${x.id}.webp" width="276" height="276" loading="lazy" alt=""></figure><div><h2>${x.name}</h2><p>${x.en}</p></div></article>`).join('')
  const ref=refs[i]?'<a class="line" href="'+refs[i][1]+'">'+refs[i][0]+'</a>':''
- const next=sections[(i+1)%sections.length]
+
  const back='<a class="label" href="directory.html">'+title+'</a>'
- page(s.slug,s.name,opening(i,back+'<h1>'+s.name+'</h1><p>'+s.en+'</p>')+'<section class="guide"><aside>'+note+'</aside><div class="guideGrid">'+cards+'</div>'+ref+entry(next)+'<div class="actions">'+directory+(i===6?'':'<a class="cta" href="consultation.html">'+t('Prepare a consultation','准备面诊')+'</a>')+'</div></section>','treatments')
+ page(s.slug,s.name,opening(i,back+'<h1>'+s.name+'</h1><p>'+s.en+'</p>')+'<section class="guide"><aside>'+note+'</aside><div class="guideGrid">'+cards+'</div>'+ref+'<div class="actions">'+directory+(i===6?'':'<a class="cta" href="consultation.html">'+t('Prepare a consultation','准备面诊')+'</a>')+'</div></section>','treatments')
  })
  }
  return {title,related,directory,render,search,sections}

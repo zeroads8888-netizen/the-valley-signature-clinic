@@ -497,7 +497,7 @@ main .label{font-size:10px;letter-spacing:.16em}
 }
 @media(max-width:700px){
  main .hero{background:var(--base);padding:74vw 4.7% 46px;min-height:0}
- main .hero:before{height:69vw;inset:0 0 auto;background-position:56% 42%;mask-image:linear-gradient(black 46%,#000e 58%,#0007 77%,transparent 100%)}
+ main .hero:before{height:min(78vw,470px);inset:0 0 auto;background-position:56% 42%;mask-image:linear-gradient(black 46%,#000e 58%,#0007 77%,transparent 100%)}
  main .hero>div{width:100%}
  main .hero .label{font:700 9px/1.4 Montserrat,Arial,sans-serif;letter-spacing:1.6px;color:#676461;gap:10px;margin:0}
  main .hero .label:before{width:21px;background:#999997}
@@ -523,7 +523,7 @@ main .hero+.showcase{background:var(--base);border-top:1px solid #c4c2bf}
 .hero+.showcase .heading .label{color:#41403e}
 html:lang(en) .hero+.showcase h2{text-transform:capitalize}
 @media(max-width:700px){
- main .hero{padding:76vw 4.6% 54px;background:var(--base)}
+ main .hero{padding:min(84vw,514px) 4.6% 54px;background:var(--base)}
  main .hero>div{min-width:0}
  main .hero h1{margin:10px 0 22px}
  main .hero p{line-height:1.72;margin:0 0 25px}
@@ -547,7 +547,7 @@ html:lang(en) .hero+.showcase h2{text-transform:capitalize}
  .hero+.showcase .feature .caption{padding:21px}
 }
 @media(max-width:700px){
- main .hero:before{mask-image:linear-gradient(black 57%,#000e 65%,#0006 83%,transparent)}
+ main .hero:before{mask-image:linear-gradient(black 46%,#000e 56%,#0008 75%,#0002 92%,transparent)}
 }
 
 main>section+section,body .foot,header,.languageBar{border-color:var(--line)}
@@ -584,4 +584,50 @@ body .brand .pack,.productShots{background:#fff}
 @media(display-mode:standalone){
  header{top:env(safe-area-inset-top,0px)}
  .foot{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Shared photographic opening across section and detail pages. */
+main>section.opening{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(410px,35vw,570px);padding-block:54px}
+.frontImage{position:absolute;inset:0 0 0 41%;z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+.frontImage :is(img.journal,img,.photo){display:block;width:100%;height:100%;object-fit:cover;max-height:none;border-radius:0;margin:0}
+.frontImage .visitPhoto{width:100%;height:100%;border-radius:0;container-type:size}
+.frontImage .visitPhoto:before{inset:auto;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,150cqh);height:max(100cqh,66.667cqw)}
+.frontCopy{width:49%;max-width:610px;min-width:0}
+.frontCopy .label{margin-bottom:18px}
+.frontCopy p{max-width:485px;line-height:1.75;color:#565553}
+.frontCopy>.cta{margin-top:14px}
+.frontCopy .point{font-size:18px;padding-block:10px}
+.opening+.guide,.opening+.reading,.opening+.magazine{padding-top:30px}
+.opening+.reading h2:first-child{margin-top:0}
+#topics,.planner,.questionsOnly>div{max-width:940px;margin:auto;scroll-margin-top:78px}
+.productFocus figure{max-width:720px;margin:0 auto}
+.productFocus figcaption{margin-top:10px;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .frontCopy>:is(.label,h1,p,.cta){animation:fadeIn .65s var(--ease) var(--delay,0ms) backwards,liftIn .76s var(--ease) var(--delay,0ms) backwards}
+ .frontCopy h1{--delay:65ms}.frontCopy p{--delay:125ms}.frontCopy .cta{--delay:185ms}
+}
+@media(max-width:920px){
+ main>section.opening{display:block;min-height:0;padding:0 0 32px}
+ .frontImage{position:relative;inset:auto;width:100%;height:min(78vw,470px);mask-image:linear-gradient(black 46%,#000e 56%,#0008 75%,#0002 92%,transparent)}
+ .frontCopy{width:100%;max-width:none;padding:20px 4.6% 0}
+ .frontCopy h1{margin:10px 0 18px;text-wrap:balance;overflow-wrap:anywhere}
+ .frontCopy p{max-width:none;margin:0 0 15px;font-size:15px}
+ .frontCopy .label{font-size:10px;letter-spacing:.14em;margin:0 0 12px}
+ .frontCopy .label:before{width:23px}
+ body main .cta,body main .heading .cta,body .hero+.showcase .heading .cta,body main .actions .cta,body main .band .cta{
+ display:flex;width:100%;max-width:100%;min-height:48px;height:auto;justify-content:flex-start;text-align:left;white-space:normal;padding:13px 18px;line-height:1.4;margin-right:0;flex-shrink:0}
+ .frontCopy>.cta{margin-top:24px}
+ main .heading:has(.cta){display:block}
+ main .heading .cta{margin-top:18px}
+ main .band{flex-direction:column;align-items:stretch;gap:10px}
+ main .band h2{margin-bottom:12px}
+ .opening+.guide{width:90.8%}
+ .opening+#faq{padding-top:26px}
+}
+@media(min-width:921px){
+ .frontCopy{width:46%}
+ .frontImage{left:44%}
+}
+@media(max-width:920px){
+ main:has(#topics) .frontCopy h1{text-wrap:wrap}
 }

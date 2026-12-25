@@ -29,18 +29,18 @@ module.exports=dict=>{
  const directory='<a class="cta" href="directory.html">'+title+'</a>'
  const entry=s=>'<a class="line" href="'+s.slug+'.html">'+s.name+'</a>'
  const related=i=>'<section class="more"><h2>'+title+'</h2><div>'+paths[i].map(n=>entry(sections[n])).join('')+entry({name:t('All categories','全部分类'),slug:'directory'})+'</div></section>'
- function render(page){
+ function render(page,opening){
  const lead=t('Find a treatment, device or skincare brand by name. Select a category to compare options and prepare questions for your doctor.','输入疗程、仪器或护肤品牌名称，或按分类浏览，比较不同项目并准备面诊问题。')
  const label=t('Search by name','按名称搜索')
  const existing='<a class="line" hidden data-key="Belotero" href="dermal-fillers.html#belotero">Belotero</a><a class="line" hidden data-key="Juvéderm" href="dermal-fillers.html#juvederm">Juvéderm</a>'
  const search='<label for="lookup">'+label+'</label><input type="search" id="lookup" autocomplete="off" aria-controls="matches"><div id="matches" aria-live="polite">'+existing+sections.map(s=>s.items.map(x=>'<a class="line" hidden data-key="'+x.name+' '+x.zh+' '+s.name+' '+s.zh+' '+x.en+' '+x.cn+'" href="'+s.slug+'.html#item-'+x.id+'">'+x.name+'</a>').join('')).join('')+'<p hidden>'+t('No match. Try a shorter name.','没有符合的结果，请试用较短的名称。')+'</p></div>'
- page('directory',title,'<section class="guide"><h1>'+title+'</h1><p>'+lead+'</p>'+search+'<div class="guideNav">'+sections.map(entry).join('')+'</div><p>'+note+'</p></section>','treatments')
+ page('directory',title,opening(17,'<h1>'+title+'</h1><p>'+lead+'</p>')+'<section class="guide">'+search+'<div class="guideNav">'+sections.map(entry).join('')+'</div><p>'+note+'</p></section>','treatments')
  sections.forEach((s,i)=>{
  const cards=s.items.map(x=>`<article id="item-${x.id}"><figure><img src="assets/guide/${x.id}.webp" width="276" height="276" loading="lazy" alt=""></figure><div><h2>${x.name}</h2><p>${x.en}</p></div></article>`).join('')
  const ref=refs[i]?'<a class="line" href="'+refs[i][1]+'">'+refs[i][0]+'</a>':''
  const next=sections[(i+1)%sections.length]
  const back='<a class="label" href="directory.html">'+title+'</a>'
- page(s.slug,s.name,'<section class="guide">'+back+'<h1>'+s.name+'</h1><p>'+s.en+'</p><aside>'+note+'</aside><div class="guideGrid">'+cards+'</div>'+ref+entry(next)+'<div class="actions">'+directory+(i===6?'':'<a class="cta" href="consultation.html">'+t('Prepare a consultation','准备面诊')+'</a>')+'</div></section>','treatments')
+ page(s.slug,s.name,opening(i,back+'<h1>'+s.name+'</h1><p>'+s.en+'</p>')+'<section class="guide"><aside>'+note+'</aside><div class="guideGrid">'+cards+'</div>'+ref+entry(next)+'<div class="actions">'+directory+(i===6?'':'<a class="cta" href="consultation.html">'+t('Prepare a consultation','准备面诊')+'</a>')+'</div></section>','treatments')
  })
  }
  return {title,related,directory,render}

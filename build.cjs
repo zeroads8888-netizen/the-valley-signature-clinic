@@ -40,13 +40,23 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=fit1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=lead1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
 <script src="app.js?v=mobile4"></script></body></html>`)
 }
-const split=(text,img)=>'<section class="split"><div>'+text+'</div>'+photo(img)+'</section>'
+function opening(image,copy){
+ const visual=typeof image==='number'||image==='concerns'
+  ?`<img width="748" height="492" fetchpriority="high" src="assets/headers/${image}.webp" alt="">`
+  :image
+ return '<section class="opening"><div class="frontImage">'+visual+'</div><div class="frontCopy">'+copy+'</div></section>'
+}
+Object.assign(bilingual.dict,{
+ 'Skin, Face & Body Concerns':'肌肤、面部与身体困扰',
+ 'Choose what you’ve noticed, from fine lines to changes in body weight. Explore possible treatments and questions to ask your doctor.':'从细纹、肤质到体重变化，选择你在意的困扰，了解相关疗程和面诊时可以问的问题。',
+ 'Browse concerns':'浏览常见困扰'
+})
 const row=(slug,title,body,i)=>`<a class="row" href="${slug}.html"><b>0${i+1}</b><div>${title}<p>${body}</p></div></a>`
 const photos=['profile','serum','story s7','vials','jaw','device','waist','iv']
 const notes=['Forehead, frown lines and crow’s feet','Hydration, texture and skin quality','Restylane, Belotero and Juvéderm','Sculptra, Radiesse and PB Serum','Lower face, neck and under the chin','HIFU, Ultherapy and Density','A consultation about weight and health','Nutrient IV drip options and consultation']
@@ -85,12 +95,13 @@ page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
-page('treatments','Treatments',banner('Treatment guide','Treatments for<br>skin, face <i>& body</i>','Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.','story s8',guide.directory)+
+page('treatments','Treatments',opening(photo('story s8'),label('Treatment guide')+'<h1>Treatments for<br>skin, face <i>& body</i></h1><p>Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.</p>'+guide.directory)+
  '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+faq+band('Unsure where to start?',plan()))
-page('concerns','Concerns',split(label('Your concerns')+'<h1>Where to <i>begin</i></h1>'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join(''),'story s5')+band('Know the treatment name?',link('treatments.html','All treatments')))
+page('concerns','Skin, Face & Body Concerns',opening('concerns',label('Your concerns')+'<h1>Skin, Face & Body Concerns</h1><p>Choose what you’ve noticed, from fine lines to changes in body weight. Explore possible treatments and questions to ask your doctor.</p>'+link('concerns.html#topics','Browse concerns'))+
+ '<section id="topics">'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join('')+'</section>'+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 concerns.forEach(([title,slug,desc,areas,ids],i)=>{
- page(slug,title,split('<a class="label" href="concerns.html">All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|')),['story s0','story s1','story s2','story s3','walking'][i])+
+ page(slug,title,opening(photo(['story s0','story s1','story s2','story s3','walking'][i]),'<a class="label" href="concerns.html">All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|'))+plan(title))+
  '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
 })
 const fillerBrands=[
@@ -135,7 +146,7 @@ function productImages(files,title){
 function treatmentHead(i,title,desc){
  const item=featuredProducts[i]
  const visual=item?'<figure>'+productImages(...item)+'<figcaption>'+item[1]+'</figcaption></figure>':''
- return '<section class="serviceHead"><div>'+label('<a href="treatments.html">All treatments</a>')+'<h1>'+title+'</h1><p>'+desc+'</p>'+plan(title)+'</div>'+visual+'</section>'
+ return opening('<div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div>',label('<a href="treatments.html">All treatments</a>')+'<h1>'+title+'</h1><p>'+desc+'</p>'+plan(title))+(visual?'<section class="productFocus">'+visual+'</section>':'')
 }
 function treatmentOptions(i){
  if(i===2)return brandCards
@@ -148,15 +159,15 @@ groups.forEach(([title,options,desc],i)=>{
  const opts=treatmentOptions(i)
  page(slugs[i],title,treatmentHead(i,title,desc)+guide.related(i)+
  '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
- '<section class="two process">'+'<figure class="visit"><div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div><figcaption>'+visitText[i]+'</figcaption></figure>'+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
+ '<section class="process questionsOnly"><div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })
-page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+fs.readFileSync('faq.inc','utf8')+
+page('faq','FAQ',opening(18,label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+plan())+'<section id="faq">'+fs.readFileSync('faq.inc','utf8')+
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')
-page('consultation','Consultation',split(label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p>','story s6'))
+page('consultation','Consultation',opening(photo('story s6'),label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p>')+'<section class="planner"><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p></section>')
 
-require('./magazine.cjs')(page,bilingual.dict)
-guide.render(page)
+require('./magazine.cjs')(page,bilingual.dict,opening)
+guide.render(page,opening)
 bilingual.finish()
 // Each scene in a shared photo sheet has its own selector.
 const usedPhotos = new Map()

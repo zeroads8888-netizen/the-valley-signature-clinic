@@ -50,13 +50,8 @@ document.addEventListener('keydown',e=>{
  }
 })
 matchMedia('(max-width:920px)').onchange=()=>mobile(false)
-let anchor=scrollY
 function scrollHeader(){
- const y=Math.max(0,scrollY)
- header.classList.toggle('raised',y>10)
- if(y<95||y<anchor-6||menu.classList.contains('show'))header.classList.remove('away')
- else if(y>anchor+6){header.classList.add('away');expand(null)}
- if(Math.abs(y-anchor)>6||y===0)anchor=y
+ header.classList.toggle('raised',scrollY>10)
 }
 addEventListener('scroll',scrollHeader,{passive:true})
 scrollHeader()
@@ -120,7 +115,7 @@ function placeControls(){
  languages.open=false
  if(compactHeader.matches){
   menu.append(languages,booking)
- }else{
+ }else if(languages.parentElement!==languageBar){
   languageBar.append(languages)
   header.insertBefore(booking,toggle)
  }

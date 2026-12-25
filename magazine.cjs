@@ -60,8 +60,8 @@ const cards=posts.map(([slug,cat,cn,title,ct,desc,cd,parts],i)=>{
  const minutes=Math.max(1,Math.ceil(JSON.stringify([desc,parts,faq[i],tips[i],local[i]]).match(/[a-z]+/ig).length/220))
  const meta=`<div class="byline"><time datetime="${date(i)}">${date(i)}</time> · <span>${tr(minutes+' min read','阅读约 '+minutes+' 分钟')}</span></div>`
  const image=cover=>{
- const src=i<4?(cover?'cover-':'article-')+i:'issues/'+(i-4+(cover?0:6))
- const size=i<4?(cover?[748,492]:[760,504]):[408,304]
+ const src='editorial/'+(cover?'cover-':'inside-')+i
+ const size=[544,268]
  return `<img width="${size[0]}" height="${size[1]}" src="assets/${src}.webp" loading="${cover?'lazy':'eager'}" alt="${title}">`
  }
  const h=(a,b)=>'<h2>'+tr(a,b)+'</h2>'

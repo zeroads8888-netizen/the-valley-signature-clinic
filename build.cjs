@@ -41,11 +41,11 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=mag1"></head>
+<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=nav2"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
-<script src="app.js?v=explore1"></script></body></html>`)
+<script src="app.js?v=nav2"></script></body></html>`)
 }
 function opening(image,copy){
  const visual=typeof image==='number'||image==='concerns'

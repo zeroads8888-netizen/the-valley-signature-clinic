@@ -201,7 +201,7 @@ section,.quick,.process,.showcase,#concerns{padding-block:34px}
 html{scroll-padding-top:90px;--mist:#f7f6f4;--sand:#eee6db;--light:#fffefa}
 header{position:sticky;top:0;z-index:20;background:var(--base);border-color:transparent;transition:transform .34s ease,box-shadow .3s,border-color .3s}
 header.raised,header:has(.show),header:has(.drop [aria-expanded=true]){box-shadow:0 10px 30px #35251212;border-color:#42311e15}
-header.away:not(:focus-within){transform:translateY(-102%);box-shadow:none}
+
 header .cta{background:#302e2c;transition:background .3s}
 header .cta:hover,header .cta:focus-visible{background:#505050}
 nav [aria-current]{border:0;color:#352e28}
@@ -481,7 +481,7 @@ main .label{font-size:10px;letter-spacing:.16em}
 }
 
 @media(max-width:920px){
- .languageBar:empty{display:none}
+ .languageBar,header>.cta{display:none}
  header{height:64px;padding:0 4.6%;background:var(--base);border:0}
  header .logo{font-size:17px;letter-spacing:1.2px;line-height:1.1}
  header .logo small{font-size:7px;letter-spacing:2.1px;margin-top:4px}
@@ -783,3 +783,22 @@ main>section.issue:not(.hero) h1{font:normal clamp(34px,4vw,53px)/1.12 Valley,se
 .numbered ul{padding-left:20px}
 @media(max-width:850px){.articleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.journalStart,.articleGrid{grid-template-columns:1fr;gap:36px}.journalLead p,.issue .introText{font-size:16px}.journalList h2,.numbered h2{font-size:29px}.journalStart{margin-bottom:40px}.journalList .filters button{font-size:12px;padding:10px}.journalList .filters{gap:6px}}
+
+/* Reserve the final header geometry before fonts and menu controls initialise. */
+html{scrollbar-gutter:stable}
+header .logo{white-space:nowrap;inline-size:6.5em;flex:none;line-height:1.1}
+@media(min-width:921px){
+ .languageBar{height:36px;position:sticky;top:0}
+ .languageBar summary{height:35px;min-width:100px;justify-content:flex-end}
+ body header{top:36px;height:74px;padding-block:0}
+ header #menu{display:grid;grid-template-columns:3.2em 6.35em 7.4em 2.25em 5.1em;line-height:1.3;white-space:nowrap}
+ header #menu>.drop{justify-content:space-between}
+ header .sub{white-space:normal}
+ header>.cta{flex:0 0 194px;white-space:nowrap;padding-inline:10px;justify-content:center}
+ html{scroll-padding-top:120px}
+ :lang(zh-Hans) header #menu{grid-template-columns:2.2em 5.8em 3.8em 4.4em 4.4em}
+}
+@media(min-width:921px) and (max-width:1100px){
+ header #menu{gap:1.9vw;margin-right:2vw}
+ header>.cta{flex-basis:180px}
+}

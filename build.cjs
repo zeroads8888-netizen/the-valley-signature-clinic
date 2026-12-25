@@ -39,8 +39,8 @@ function page(file,title,body,active=file){
  links=links.slice(0,start)+'<div class="drop">'+links.slice(start,end)+'<button aria-expanded="false" aria-label="Show '+key+'">⌄</button><div class="sub">'+list.map(([name,url])=>'<a href="'+url+'.html">'+name+'</a>').join('')+'</div></div>'+links.slice(end)
  }
  bilingual.write(file,`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=grey1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=fit1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>

@@ -109,7 +109,7 @@ header{position:relative;z-index:5;background:var(--cream);padding:18px 5%}
 .deck,.feature,.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .tile,article{padding:19px;background:var(--surface);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e8dfd2}
 .tile .photo{height:clamp(205px,18vw,390px);border-radius:6px}
-.tile:hover .photo:before,.tile:focus-visible .photo:before{transform:scale(1.06)}
+
 .caption{padding:23px 5px 5px;display:flex;flex-direction:column;flex:1}
 .caption b,article b,footer b{font:10px Arial;text-transform:uppercase;letter-spacing:2px}
 h3{font:normal clamp(28px,2.3vw,48px)/1.06 Valley;margin:14px 0 0;letter-spacing:-.03em}
@@ -297,8 +297,8 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
 /* Filler collection */
 .brand{background:transparent;border:none;border-radius:0;padding:0 0 12px}
 .brand .pack{background:var(--base);overflow:hidden;border-radius:10px;margin-bottom:22px}
-.brand img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:contain;mix-blend-mode:multiply;transition:transform .55s ease}
-.brand:hover img{transform:scale(1.045)}
+.brand img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:contain;padding:10px}
+
 .brand h3{font-size:24px;margin-top:10px}
 .brand p{font-size:15px;line-height:1.7}
 .brand .brandInfo{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500}
@@ -312,8 +312,8 @@ h2,.heading h2,.band h2{font-size:clamp(29px,2.75vw,39px)}
 .serviceHead figure,.visit{margin:0;min-width:0}
 .serviceHead figure{width:47%}
 .productShots{display:flex;align-items:center;justify-content:center;overflow:hidden;background:white;border-radius:10px;height:clamp(205px,19vw,290px);padding:14px}
-.productShots img{width:100%;min-width:0;height:100%;object-fit:contain;transition:transform .5s}
-.productShots:hover img{transform:scale(1.04)}
+.productShots img{width:100%;min-width:0;height:100%;object-fit:contain}
+
 .productOption .productShots{margin:-12px -12px 20px}
 .productOption .productShots:has(img+img){gap:6px;padding:6px}
 .serviceHead figcaption,.visit figcaption{font-size:11px;line-height:1.55;color:#635c55;margin-top:9px}
@@ -416,11 +416,8 @@ img.journal{display:block;width:100%;height:auto}
 .magazine .tile{padding:0}
 .magazine .caption{padding:clamp(20px,2vw,32px)}
 .cover{display:block;overflow:hidden}
-.cover img{width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;display:block}
-@media(prefers-reduced-motion:no-preference){
-.cover img{transition:transform .65s ease}
-.tile:is(:hover,:focus-visible) .cover img{transform:scale(1.045)}
-}
+.cover img{width:100%;height:auto;object-fit:contain;display:block}
+
 
 .cta{justify-content:center;text-align:center;gap:0}
 .line:hover,.footList a:hover{color:var(--gold)}
@@ -443,7 +440,7 @@ img.journal{display:block;width:100%;height:auto}
 #lookup{display:block;width:min(100%,600px);padding:14px;font:inherit;border:1px solid #999997;border-radius:4px;background:white;color:#302e2c;margin:6px 0}
 #matches [hidden]{display:none}
 @media(max-width:940px){.guideGrid,.guideNav{grid-template-columns:1fr}.guideGrid article{grid-template-columns:min(34%,180px) 1fr}}
-@media(max-width:550px){.guideGrid article{display:block}.guideGrid img{aspect-ratio:1.55;object-fit:cover}.guideGrid h2{margin-top:18px}.guideGrid article{padding:16px}.guide .cta{white-space:normal;height:auto;min-height:44px}}
+@media(max-width:550px){.guideGrid article{display:block}.guideGrid h2{margin-top:18px}.guideGrid article{padding:16px}.guide .cta{white-space:normal;height:auto;min-height:44px}}
 
 @font-face{font-family:'DM Serif Display';src:url(assets/DMSerifDisplay.ttf) format('truetype');font-display:swap}
 html{--ease:cubic-bezier(.23,1,.32,1);--rise:16px}
@@ -476,9 +473,9 @@ main .label{font-size:10px;letter-spacing:.16em}
  :is(.hero>div,.intro .lead)>:is(.cta,.actions){--delay:185ms}
  .deck .tile,.guideGrid article,.options article{transition:transform .32s var(--ease),border-color .28s ease}
  :is(.deck .tile,.guideGrid article,.options article):is(:hover,:focus-within){transform:translateY(-3px);border-color:#999997}
- .deck .photo:before,.feature .scene:before,.cover img,.guideGrid img{transition:transform .7s var(--ease)}
+ .feature .scene:before{transition:transform .7s var(--ease)}
  .guideGrid figure{overflow:hidden;border-radius:6px}
- .deck .tile:is(:hover,:focus-visible) :is(.photo:before,.cover img),.guideGrid article:hover img,.feature .tile:is(:hover,:focus-visible) .scene:before{transform:scale(1.045)}
+ .feature .tile:is(:hover,:focus-visible) .scene:before{transform:scale(1.045)}
  .feature .cue{transition:opacity .32s ease,transform .52s var(--ease)}
  nav>a:after,.drop>a:after{transition:transform .3s var(--ease)}
 }
@@ -563,3 +560,28 @@ body :is(.magazine .tile,.grid a):hover{background:#fff}
 body .languageBar .languages a[aria-current],body .languages a:hover{color:#292929}
 main :is(.label,.caption b,.guide label,.guide aside,.credit){color:#515151}
 main .feature .caption :is(h3,p){color:white}
+
+/* Match the source proportions at every breakpoint, including installed windows. */
+html{color-scheme:light;background-color:var(--base)}
+body .brand .pack,.productShots{background:#fff}
+.guideGrid img{aspect-ratio:1;object-fit:contain}
+.deck .tile .photo{width:100%;height:auto;aspect-ratio:1;flex:none}
+.deck .tile :is(.serum,.iv){aspect-ratio:3/2}
+.deck .tile :is(.device,.iv,.serum,.profile){background-size:contain;background-repeat:no-repeat}
+.deck .tile :is(.device,.iv,.serum,.profile):before{content:none}
+.deck .tile :is(.story,.jaw,.waist,.vials):before{width:100%;height:100%;background-size:200% 200%}
+.deck .tile .story:before{background-size:300% 300%}
+@media(min-width:701px){
+ .deck .tile .serum{margin-block:16.66667%}
+ .deck .tile:nth-child(7):nth-last-child(2) .waist{width:66.66667%;align-self:center}
+}
+@media(max-width:700px){
+ .productShots{height:auto;min-height:215px}
+ .productShots img{height:clamp(190px,60vw,300px);flex:1 1 0;min-width:0}
+ .productOption .productShots:has(img+img){flex-direction:column;gap:12px;padding:14px}
+ .productOption .productShots:has(img+img) img{flex:none}
+}
+@media(display-mode:standalone){
+ header{top:env(safe-area-inset-top,0px)}
+ .foot{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+}

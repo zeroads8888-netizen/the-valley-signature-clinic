@@ -549,10 +549,8 @@ html:lang(en) .hero+.showcase h2{text-transform:capitalize}
  .hero+.showcase .cue svg{border-radius:50%;height:44px;width:44px;padding:10px}
  .hero+.showcase .feature .caption{padding:21px}
 }
-.hero .sceneNote{position:absolute;right:18px;bottom:12px;color:#fff;background:#29241d99;padding:4px 8px;border-radius:3px;font:500 10px Montserrat,Arial,sans-serif}
 @media(max-width:700px){
  main .hero:before{mask-image:linear-gradient(black 57%,#000e 65%,#0006 83%,transparent)}
- .hero .sceneNote{top:12px;right:12px;bottom:auto;font-size:9px}
 }
 
 main>section+section,body .foot,header,.languageBar{border-color:var(--line)}

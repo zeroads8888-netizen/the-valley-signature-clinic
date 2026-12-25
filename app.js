@@ -112,3 +112,18 @@ if(lookup){
  lookup.addEventListener('input',filterGuide)
  window.addEventListener('pageshow',filterGuide)
 }
+
+const compactHeader=matchMedia('(max-width:920px)')
+const booking=header.querySelector('.cta')
+const languageBar=$('.languageBar')
+function placeControls(){
+ languages.open=false
+ if(compactHeader.matches){
+  menu.append(languages,booking)
+ }else{
+  languageBar.append(languages)
+  header.insertBefore(booking,toggle)
+ }
+}
+compactHeader.addEventListener('change',placeControls)
+placeControls()

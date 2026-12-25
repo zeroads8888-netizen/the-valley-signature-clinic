@@ -1,6 +1,6 @@
 <section class="hero">
 <div><div class="label">Aesthetic medicine</div>
-<h1>The art of<br>subtle <i>refinement.</i></h1>
+<h1>The Art of <br>Subtle <i>Refinement.</i></h1>
 <p>Start with what you notice in the mirror. Explore options for your skin, facial features and body contours.</p>
 <a class="cta" href="treatments.html">Explore treatments</a></div>
 </section>

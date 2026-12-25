@@ -100,9 +100,9 @@ Object.assign(bilingual.dict,{
 })
 page('treatments','Treatments',opening(photo('story s8'),label('Treatment guide')+'<h1>Treatments for<br>skin, face <i>& body</i></h1><p>Explore skin, face, body and hair treatments by category, or look up a product by name.</p>'+link('treatments.html#services','Explore Treatments')+guide.directory)+
  explore.services+faq+band('Unsure where to start?',link('concerns.html','Browse by concern')+plan()))
-Object.assign(bilingual.dict,{'Find a treatment or brand':'查找疗程或品牌','Try Restylane, HIFU or Pico Laser.':'输入疗程或品牌，例如 Restylane、HIFU 或皮秒激光。'})
+Object.assign(bilingual.dict,{'Find a treatment or brand':'查找疗程或品牌'})
 page('concerns','Skin, Face & Body Concerns',opening('concerns',label('Your concerns')+'<h1>Skin, Face & Body Concerns</h1><p>Start with your face or skin, or explore changes in firmness, body contours and hair.</p>'+link('concerns.html#topics','Browse concerns'))+
- explore.topics+'<section class="guide findCare"><h2>Find a treatment or brand</h2><p>Try Restylane, HIFU or Pico Laser.</p>'+guide.search+link('treatments.html','All treatments')+'</section>')
+ explore.topics+'<section class="guide findCare"><h2>Find a treatment or brand</h2>'+guide.search+link('treatments.html','All treatments')+'</section>')
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 require('./concern-details.cjs').render({page,opening,photo,plan,dict:bilingual.dict,entries:explore.entries,sections:guide.sections})
 const fillerBrands=[

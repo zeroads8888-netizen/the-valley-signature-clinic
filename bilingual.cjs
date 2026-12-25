@@ -21,7 +21,7 @@ function write(file,html){
  pages.push([file,html])
  for(const c of [false,true]){
  let h=html
- if(c)h=h.replace('lang="en"','lang="zh-Hans"').replace(/<\/?i>/g,'').replace(/<option>([^<]+)</g,'<option value="$1">$1<').replace(/href="([a-z-]+\.html)/g,'href="zh-$1').replace(/(aria-label|alt)="([^"]+)"/g,(_,key,a)=>key+'="'+zh(a)+'"').replace(/>([^<>]+)</g,(_,a)=>'>'+a.replace(a.trim(),zh(a.trim()))+'<').replace(/<title>(.*?) \|/,(_,a)=>'<title>'+zh(a)+' |')
+ if(c)h=h.replace('lang="en"','lang="zh-Hans"').replace(/<\/?i>/g,'').replace(/<option>([^<]+)</g,'<option value="$1">$1<').replace(/href="([a-z-]+\.html)/g,'href="zh-$1').replace(/(aria-label|alt|placeholder)="([^"]+)"/g,(_,key,a)=>key+'="'+zh(a)+'"').replace(/>([^<>]+)</g,(_,a)=>'>'+a.replace(a.trim(),zh(a.trim()))+'<').replace(/<title>(.*?) \|/,(_,a)=>'<title>'+zh(a)+' |')
  const lang=`<div class="languageBar"><details class="languages"><summary aria-label="${c?'切换语言':'Change language'}"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg>${c?'中文':'English'}</summary><div><a href="${file}.html" lang="en" ${!c?'aria-current="true"':''}>English</a><a href="zh-${file}.html" lang="zh-Hans" ${c?'aria-current="true"':''}>中文</a></div></details></div>`
  h=h.replace('<body>','<body>'+lang).replace('</main>','</main>'+footer(c))
  fs.writeFileSync((c?'zh-':'')+file+'.html',h)

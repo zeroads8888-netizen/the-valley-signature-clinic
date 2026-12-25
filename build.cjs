@@ -65,7 +65,7 @@ function featured(ids){
  <div class="caption"><h3>${title}</h3><p>${copy}</p></div>
  <div class="cue"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>View this treatment</div>
  </a>`
- }).join('')+'</div><div class="credit">AI-generated illustrations of treatment settings</div>'
+ }).join('')+'</div><div class="credit">Illustrations of treatment settings</div>'
 }
 const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
 <a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body','IV therapy'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment</em></div></a>`).join('')+'</div>'
@@ -148,7 +148,7 @@ groups.forEach(([title,options,desc],i)=>{
  const opts=treatmentOptions(i)
  page(slugs[i],title,treatmentHead(i,title,desc)+guide.related(i)+
  '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
- '<section class="two process">'+'<figure class="visit"><div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div><figcaption>'+visitText[i]+' · AI illustration</figcaption></figure>'+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
+ '<section class="two process">'+'<figure class="visit"><div class="visitPhoto visit'+i+'" role="img" aria-label="'+visitText[i]+'"></div><figcaption>'+visitText[i]+' · Illustration</figcaption></figure>'+'<div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })
 page('faq','FAQ','<section id="faq">'+label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+fs.readFileSync('faq.inc','utf8')+

@@ -40,11 +40,11 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=lead1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=explore1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
-<script src="app.js?v=mobile4"></script></body></html>`)
+<script src="app.js?v=explore1"></script></body></html>`)
 }
 function opening(image,copy){
  const visual=typeof image==='number'||image==='concerns'
@@ -77,8 +77,6 @@ function featured(ids){
  </a>`
  }).join('')+'</div>'
 }
-const deck=(ids,featured=false)=>'<div class="'+(featured?'feature':'deck')+'">'+ids.map(i=>`
-<a class="tile" href="${slugs[i]}.html">${photo(photos[i])}<div class="caption"><b>0${i+1}　/　${['Face','Skin','Face','Skin','Face & neck','Technology','Body','IV therapy'][i]}</b><h3>${groups[i][0]}</h3><p>${notes[i]}</p><em>View treatment</em></div></a>`).join('')+'</div>'
 const treatments=ids=>ids.map((id,n)=>row(slugs[id],groups[id][0],notes[id],n)).join('')
 const banner=(tag,heading,copy,picture,buttons)=>`<section class="intro">${photo(picture)}<div class="lead">${label(tag)}<h1>${heading}</h1><p>${copy}</p><div class="actions">${buttons}</div></div></section>`
 const faq='<section class="two quick"><div>'+label('Before your visit')+'<h2>Frequently asked <i>questions</i></h2><a href="faq.html">View all questions</a></div><div>'+fs.readFileSync('faq.inc','utf8')+'</div></section>'
@@ -95,10 +93,15 @@ page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+
  processBlock+faq+band('Start with a <i>conversation</i>',plan()))
-page('treatments','Treatments',opening(photo('story s8'),label('Treatment guide')+'<h1>Treatments for<br>skin, face <i>& body</i></h1><p>Browse injectables, lifting treatments, weight management and nutrient IV drips. Choose a category to see individual options and questions for your consultation.</p>'+guide.directory)+
- '<section class="showcase"><div class="heading"><h2>Explore our <i>treatments</i></h2><a href="concerns.html">Browse by concern</a></div>'+deck(slugs.map((_,i)=>i))+'</section>'+faq+band('Unsure where to start?',plan()))
-page('concerns','Skin, Face & Body Concerns',opening('concerns',label('Your concerns')+'<h1>Skin, Face & Body Concerns</h1><p>Choose what you’ve noticed, from fine lines to changes in body weight. Explore possible treatments and questions to ask your doctor.</p>'+link('concerns.html#topics','Browse concerns'))+
- '<section id="topics">'+concerns.map(([t,s,,areas],i)=>row(s,t,areas.replaceAll('|',' · '),i)).join('')+'</section>'+band('Know the treatment name?',link('treatments.html','All treatments')))
+const explore=require('./explore.cjs')(bilingual.dict)
+Object.assign(bilingual.dict,{
+ 'Explore skin, face, body and hair treatments by category, or look up a product by name.':'按分类探索肌肤、面部、身体和毛发疗程，也可以按名称查找产品。',
+ 'Start with your face or skin, or explore changes in firmness, body contours and hair.':'从面部或肌肤开始，也可以了解抗衰老、身体轮廓和毛发问题。'
+})
+page('treatments','Treatments',opening(photo('story s8'),label('Treatment guide')+'<h1>Treatments for<br>skin, face <i>& body</i></h1><p>Explore skin, face, body and hair treatments by category, or look up a product by name.</p>'+link('treatments.html#services','Explore Treatments')+guide.directory)+
+ explore.services+faq+band('Unsure where to start?',link('concerns.html','Browse by concern')+plan()))
+page('concerns','Skin, Face & Body Concerns',opening('concerns',label('Your concerns')+'<h1>Skin, Face & Body Concerns</h1><p>Start with your face or skin, or explore changes in firmness, body contours and hair.</p>'+link('concerns.html#topics','Browse concerns'))+
+ explore.topics+band('Know the treatment name?',link('treatments.html','All treatments')))
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
 concerns.forEach(([title,slug,desc,areas,ids],i)=>{
  page(slug,title,opening(photo(['story s0','story s1','story s2','story s3','walking'][i]),'<a class="label" href="concerns.html">All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|'))+plan(title))+

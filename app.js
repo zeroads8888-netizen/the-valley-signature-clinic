@@ -127,3 +127,24 @@ function placeControls(){
 }
 compactHeader.addEventListener('change',placeControls)
 placeControls()
+
+const topicSwitches=[...document.querySelectorAll('.topicBar button')]
+function showTopic(id){
+ for(const btn of topicSwitches){
+  const key=btn.getAttribute('aria-controls')
+  btn.setAttribute('aria-expanded',key===id)
+  document.getElementById(key).hidden=key!==id
+ }
+}
+showTopic(location.hash.slice(1))
+for(const btn of topicSwitches)btn.onclick=()=>{
+ const open=btn.getAttribute('aria-expanded')==='false'
+ showTopic(open?btn.getAttribute('aria-controls'):'')
+ if(open&&btn.getBoundingClientRect().top>innerHeight*.52)btn.parentElement.scrollIntoView({block:'start'})
+}
+const groups=[...document.querySelectorAll('.serviceTabs button')]
+for(const btn of groups)btn.onclick=()=>{
+ for(const tab of groups)tab.setAttribute('aria-pressed',tab===btn)
+ for(const a of document.querySelectorAll('[data-service]'))a.hidden=btn.dataset.group!=='0'&&btn.dataset.group!==a.dataset.service
+ btn.scrollIntoView({inline:'nearest',block:'nearest'})
+}

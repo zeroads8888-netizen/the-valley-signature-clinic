@@ -631,3 +631,71 @@ main>section.opening{position:relative;isolation:isolate;display:flex;align-item
 @media(max-width:920px){
  main:has(#topics) .frontCopy h1{text-wrap:wrap}
 }
+
+/* Concern portraits and service gallery */
+main>section.topicSection,main>section.otherTopics,main>section#services{
+ padding:clamp(48px,6vw,86px) max(4.6%,(100% - 1160px)/2);
+ max-width:none;scroll-margin-top:65px
+}
+.topicSection{display:grid;grid-template-columns:42% 1fr;align-items:start;gap:7%}
+.topicIntro{text-align:center;position:sticky;top:100px}
+.topicIntro .label{justify-content:center}
+.topicIntro h2{margin:10px 0 15px}
+.portraitCut{position:relative;isolation:isolate}
+.portraitCut:before{content:'';position:absolute;inset:10% 12% 5%;border-radius:45% 55% 64% 36%/56% 46% 54% 44%;background:#f4f3f1;transform:rotate(18deg);z-index:-1}
+#skin .portraitCut:before{transform:rotate(-24deg)}
+.portraitCut img{width:100%;height:auto;display:block}
+.topicRow{display:grid;grid-template-columns:minmax(0,1fr) clamp(80px,8vw,104px);gap:22px;padding:20px 0;border-top:1px solid #afaeac;align-items:start}
+.topicRow img{width:100%;height:auto;display:block;border-radius:9px}
+.topicRow h3,.serviceCard h3{margin:0;font-size:clamp(19px,1.6vw,23px)}
+.topicRow p,.serviceCard p{margin:12px 0 0;font-size:15px;color:#545454;line-height:1.65}
+.topicRow:last-child{border-bottom:1px solid #afaeac}
+.topicBar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;scroll-margin-top:90px}
+.topicBar button{padding:20px 0;background:#f6f5f3;color:#323232;display:grid;gap:9px}
+.topicBar strong{font:400 23px 'DM Serif Display',serif}
+.topicBar span{font-size:12px}
+.topicBar [aria-expanded=true],.serviceTabs [aria-pressed=true]{background:#2e2e2e;color:white}
+.topicBar [aria-expanded=false] span:last-child,.topicBar [aria-expanded=true] span:first-of-type{display:none}
+.topicPanel{margin:28px auto 0;max-width:770px;scroll-margin-top:90px}
+.frontCopy .cta+.cta{background:transparent;border-color:#918f8c;color:#303030;margin-left:10px}
+.serviceTabs{display:flex;overflow-x:auto;gap:8px;padding:3px 0 14px;scrollbar-width:thin}
+.serviceTabs button{padding:11px 18px;border:1px solid #aaa9a6;white-space:nowrap;font-size:14px}
+.serviceCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px;margin:16px 0 40px}
+.serviceCard img{width:100%;height:auto;display:block;border-radius:7px;margin-bottom:16px}
+.serviceCard p{font-size:14px;margin:8px 0 0;overflow-wrap:anywhere}
+.serviceLinks{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+@media(hover:hover){
+ .serviceCard img,.topicRow img{transition:transform .4s var(--ease),box-shadow .4s}
+ .serviceCard:hover img,.topicRow:hover img{transform:translateY(-3px);box-shadow:0 10px 18px #322f271e}
+ .topicRow:hover h3,.serviceCard:hover h3{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:1100px){
+ .serviceCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .frontCopy .cta+.cta{margin-left:0}
+}
+@media(max-width:760px){
+ .topicSection{display:block}
+ .topicIntro{position:static}
+ .portraitCut{max-width:335px;margin:auto;width:91%}
+ .topicIntro h2{margin:9px 0}
+ .topicRow{grid-template-columns:minmax(0,1fr) 21%;gap:15px;padding:16px 0 21px}
+ .topicRow p{font-size:14px;margin-top:12px}
+ .topicRow h3{font-size:19px}
+ .topicBar{gap:6px}
+ .topicBar strong{font-size:clamp(14px,4.2vw,19px)}
+ .topicBar span{font-size:11px}
+ .otherTopics h2{text-align:center}
+ .serviceCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 13px}
+ .serviceCard img{margin-bottom:12px}
+ .serviceCard h3{font-size:18px;overflow-wrap:anywhere}
+ .serviceCard p{font-size:13px}
+ .serviceLinks{display:block}
+ .serviceTabs button{font-size:13px;padding:12px 15px}
+}
+.retail{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.retail img{display:block;width:100%;height:auto;border-radius:7px}
+.retail h2{margin:0 0 20px}
+@media(max-width:760px){
+ .retail{grid-template-columns:1fr;gap:24px}
+ .frontCopy .cta+.cta{margin-top:10px}
+}

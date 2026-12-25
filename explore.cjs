@@ -7,35 +7,35 @@ module.exports = dict => {
    [11,'Fine Lines & Wrinkles','细纹与皱纹','Lines around the eyes when you smile or squint.','微笑或眯眼时，眼角出现细纹。','fine-lines'],
    [13,'Loss of Firmness','面部松弛','The cheeks or jawline look less defined than before.','脸颊松弛，下颌线不如以前清晰。','skin-firmness'],
    [9,'Volume & Contour','面部凹陷与轮廓','Your cheeks look flatter or more hollow in profile.','从侧面看，脸颊不够饱满或出现凹陷。','facial-volume'],
-   [6,'Double Chin','双下巴','Fullness under the chin changes the outline of your jaw.','下巴下方较饱满，影响侧脸轮廓。','contour-guide#item-79'],
-   [10,'Jawline & Masseter','下颌线与咬肌','You notice a wider lower face or tend to clench your jaw.','下半脸较宽，或平时习惯咬紧牙关。','toxin-guide#item-2']
+   [6,'Double Chin','双下巴','Fullness under the chin changes the outline of your jaw.','下巴下方较饱满，影响侧脸轮廓。','double-chin'],
+   [10,'Jawline & Masseter','下颌线与咬肌','You notice a wider lower face or tend to clench your jaw.','下半脸较宽，或平时习惯咬紧牙关。','jawline-masseter']
   ]],
   ['skin','Skin','肌肤',[
-   [3,'Pigmentation & Dark Spots','色斑与肤色不均','Darker patches or small spots stand out in daylight.','日光下，脸上的斑点或深色块更明显。','pigment-threads#item-36'],
-   [0,'Acne & Breakouts','痘痘与反复冒痘','Red bumps keep appearing in the same areas.','同一个部位反复出现红肿痘痘。','skin-procedures#item-62'],
-   [1,'Acne Scars','痘疤与凹洞','Small indentations remain after a breakout settles.','痘痘消退后，皮肤表面仍有小凹洞。','skin-procedures#item-60'],
+   [3,'Pigmentation & Dark Spots','色斑与肤色不均','Darker patches or small spots stand out in daylight.','日光下，脸上的斑点或深色块更明显。','pigmentation'],
+   [0,'Acne & Breakouts','痘痘与反复冒痘','Red bumps keep appearing in the same areas.','同一个部位反复出现红肿痘痘。','acne'],
+   [1,'Acne Scars','痘疤与凹洞','Small indentations remain after a breakout settles.','痘痘消退后，皮肤表面仍有小凹洞。','acne-scars'],
    [2,'Pores & Uneven Texture','毛孔粗大与肤质粗糙','Pores are more visible around the nose or cheeks.','鼻翼或脸颊的毛孔比较明显。','skin-texture'],
-   [4,'Dryness & Tightness','干燥与紧绷','Skin feels tight after cleansing or in air conditioning.','洗脸后或待在冷气房时，皮肤感觉紧绷。','skin-texture'],
-   [5,'Redness & Sensitivity','泛红与敏感','Your cheeks flush easily or skincare products sting.','双颊容易泛红，使用护肤品时有刺痛感。','facial-care#item-89']
+   [4,'Dryness & Tightness','干燥与紧绷','Skin feels tight after cleansing or in air conditioning.','洗脸后或待在冷气房时，皮肤感觉紧绷。','dry-skin'],
+   [5,'Redness & Sensitivity','泛红与敏感','Your cheeks flush easily or skincare products sting.','双颊容易泛红，使用护肤品时有刺痛感。','skin-redness']
   ]],
   ['age','Anti-Ageing','抗衰老',[
-   [12,'Forehead Lines','抬头纹','Horizontal lines appear when you raise your brows.','抬眉时额头出现横纹。','expression-lines'],
-   [8,'Smile Lines','法令纹','The folds beside your mouth look deeper.','鼻翼到嘴角两侧的折痕变深。','facial-volume'],
-   [14,'Neck Lines','颈纹','Fine creases form across the neck.','颈部出现横向细纹。','toxin-guide#item-3'],
-   [7,'Under-Eye Shadows','眼下阴影','You notice a shadow or hollow below your eyes.','眼下看起来有阴影或凹陷。','facial-volume']
+   [12,'Forehead Lines','抬头纹','Horizontal lines appear when you raise your brows.','抬眉时额头出现横纹。','forehead-lines'],
+   [8,'Smile Lines','法令纹','The folds beside your mouth look deeper.','鼻翼到嘴角两侧的折痕变深。','smile-lines'],
+   [14,'Neck Lines','颈纹','Fine creases form across the neck.','颈部出现横向细纹。','neck-lines'],
+   [7,'Under-Eye Shadows','眼下阴影','You notice a shadow or hollow below your eyes.','眼下看起来有阴影或凹陷。','under-eye-shadows']
   ]],
   ['body','Body','身体',[
    [16,'Weight Changes','体重变化','Discuss your weight history and long-term goals.','了解过去的体重变化与长期目标。','body-weight'],
-   [15,'Abdomen & Waist','腰腹轮廓','You notice a change in the fit of your waistbands.','裤头松紧有变化，想进一步了解腰腹轮廓。','contour-guide'],
-   [17,'Upper Arms','上臂线条','You want to discuss fullness or loose skin on the arms.','想了解上臂的局部脂肪或松弛问题。','exion-guide#item-84'],
-   [18,'Thighs & Calves','大小腿线条','Compare areas of concern on the upper and lower legs.','了解大腿和小腿不同部位的轮廓问题。','exion-guide#item-84'],
-   [19,'Unwanted Hair','多余体毛','Explore hair removal by body area.','根据不同身体部位了解脱毛项目。','hair-removal']
+   [15,'Abdomen & Waist','腰腹轮廓','You notice a change in the fit of your waistbands.','裤头松紧有变化，想进一步了解腰腹轮廓。','abdomen-waist'],
+   [17,'Upper Arms','上臂线条','You want to discuss fullness or loose skin on the arms.','想了解上臂的局部脂肪或松弛问题。','upper-arms'],
+   [18,'Thighs & Calves','大小腿线条','Compare areas of concern on the upper and lower legs.','了解大腿和小腿不同部位的轮廓问题。','thighs-calves'],
+   [19,'Unwanted Hair','多余体毛','Explore hair removal by body area.','根据不同身体部位了解脱毛项目。','unwanted-hair']
   ]],
   ['hair','Hair','毛发',[
-   [20,'Receding Hairline','发际线后移','Your hairline has changed around the temples.','额角两侧的发际线逐渐后移。','hair-scalp'],
-   [21,'Thinning Hair','头发稀疏','The parting appears wider or more scalp is visible.','发缝变宽，头皮比以前明显。','hair-scalp'],
-   [23,'Hair Shedding','掉发','You notice more loose strands on your brush.','梳头时发现掉落的头发比以前多。','hair-scalp'],
-   [22,'Sparse Brows','眉毛稀疏','You want to discuss gaps in the brow line.','想了解眉形中稀疏或缺毛的部位。','hair-scalp#item-68']
+   [20,'Receding Hairline','发际线后移','Your hairline has changed around the temples.','额角两侧的发际线逐渐后移。','receding-hairline'],
+   [21,'Thinning Hair','头发稀疏','The parting appears wider or more scalp is visible.','发缝变宽，头皮比以前明显。','thinning-hair'],
+   [23,'Hair Shedding','掉发','You notice more loose strands on your brush.','梳头时发现掉落的头发比以前多。','hair-shedding'],
+   [22,'Sparse Brows','眉毛稀疏','You want to discuss gaps in the brow line.','想了解眉形中稀疏或缺毛的部位。','sparse-brows']
   ]]
  ]
  const url=s=>s.replace(/^([^#]+)/,'$1.html')
@@ -62,5 +62,5 @@ module.exports = dict => {
  const cards=services.map(([id,g,a,b,c,d,s])=>`<a class="serviceCard" data-service="${g}" href="${url(s)}">${img(id)}<h3>${tr(a,b)}</h3><p>${tr(c,d)}</p></a>`).join('')
  const links=[['endolift','Endolift','Endolift',2],['weight-management','Weight Management','体重管理',4],['exion-guide','BTL EXION','BTL EXION',2],['pigment-threads','Pigmentation & Threads','色素与埋线',3],['screening-care','Health Screening','健康筛查',6]]
  const servicesHTML=`<section id="services"><h2>${tr('Explore Treatments','探索疗程')}</h2><div class="serviceTabs" role="group" aria-label="${tr('Filter treatments','筛选疗程')}">${filters}</div><div class="serviceCards">${cards}</div><div class="serviceLinks">${links.map(([s,a,b,g])=>`<a class="line" data-service="${g}" href="${url(s)}">${tr(a,b)}</a>`).join('')}</div><div class="retail" data-service="3"><img width="1536" height="1024" loading="lazy" src="assets/serum.webp" alt=""><div><h2>${tr('Skincare & Products','居家护肤与产品')}</h2><a class="line" href="skincare-guide.html">${tr('Cleansers, masks and moisturisers','洁面、面膜与保湿产品')}</a><a class="line" href="mizulab-guide.html">${tr('Mizulab Serums','Mizulab 精华')}</a></div></div></section>`
- return {topics:major+secondary,services:servicesHTML}
+ return {entries:topics.flatMap(g=>g[3]),topics:major+secondary,services:servicesHTML}
 }

@@ -39,6 +39,7 @@ function finish(){
  const title=clean(html.match(/<title>(.*?) \|/)[1])
  const name=c?zh(title):title
  let page=fs.readFileSync(path,'utf8')
+ const concern=require('./concern-details.cjs').records.find(x=>x.slug===file)
  const isArticle=posts.includes(file)
  const text=page.split('<main>')[1].split('</main>')[0]
  const heading=clean(text.match(/<h1>(.*?)<\/h1>/s)[1])
@@ -46,14 +47,14 @@ function finish(){
  if(file==='faq')description=c?'医美面诊前要准备什么？了解疗程选择、时间安排与咨询流程。':'Find out what to bring, how to prepare for an aesthetic consultation and how to plan around an event.'
  if(file==='index')description=c?'探索吉隆坡医学美容咨询、肌肤护理、面部提拉、填充及体重管理。':'Explore aesthetic consultations in Kuala Lumpur, from skin boosters and dermal fillers to lifting treatments and weight management.'
  const seo=file==='index'?(c?'吉隆坡医学美容咨询':'Aesthetic Consultations in Kuala Lumpur'):file==='blogs'?(c?'悦谷杂志｜吉隆坡医美与肌肤指南':'Magazine | Aesthetic Guides in Kuala Lumpur'):name
- const schemas=[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:c?'首页':'Home',item:root+pre+'index.html'},...(file==='index'?[]:[{'@type':'ListItem',position:2,name:heading,item:url}])]}]
+ const schemas=[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:c?'首页':'Home',item:root+pre+'index.html'},...(concern?[{'@type':'ListItem',position:2,name:c?'常见困扰':'Concerns',item:root+pre+'concerns.html'}]:[]),...(file==='index'?[]:[{'@type':'ListItem',position:concern?3:2,name:heading,item:url}])]}]
  if(isArticle)schemas.push({'@type':'Article',headline:heading,description,inLanguage:lang,mainEntityOfPage:url,author:{'@type':'Organization',name:'The Valley Signature Clinic'},image:root+text.match(/src="(assets\/article-\d.webp)"/)[1]})
  const faqs=[...text.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)].map(m=>({'@type':'Question',name:clean(m[1]),acceptedAnswer:{'@type':'Answer',text:clean(m[2])}}))
  if(faqs.length)schemas.push({'@type':'FAQPage',mainEntity:faqs})
  const meta=`<title>${seo} | The Valley Signature Clinic</title><meta name="description" content="${description.replaceAll('"','&quot;')}"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${root+file}.html"><link rel="alternate" hreflang="zh-Hans" href="${root}zh-${file}.html"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schemas})}</script>`
  page=page.replace(/<title>.*?<\/title>/,meta)
- if(!isArticle&&file!=='blogs'){
- const list=file==='index'?posts.slice(0,3):file==='faq'?['skin-boosters','dermal-fillers','lifting-tightening']:file==='event-planning'?[]:['skin-boosters','dermal-fillers','skin-texture'].includes(file)?posts.slice(0,2):posts.slice(2)
+ if(!isArticle&&file!=='blogs'&&file!=='concerns'){
+ const list=concern?concern.reading.map(i=>posts[i]):file==='index'?posts.slice(0,3):file==='faq'?['skin-boosters','dermal-fillers','lifting-tightening']:file==='event-planning'?[]:['skin-boosters','dermal-fillers','skin-texture'].includes(file)?posts.slice(0,2):posts.slice(2)
  const more=list.map(s=>'<a class="line" href="'+pre+s+'.html">'+clean(fs.readFileSync(pre+s+'.html','utf8').match(/<h1>(.*?)<\/h1>/s)[1])+'</a>').join('')
  page=page.replace('</main>','<section class="more"><h2>'+(file==='faq'?(c?'相关疗程':'Related treatments'):(c?'悦谷杂志':'Magazine'))+'</h2><div>'+more+'</div></section></main>')
  }

@@ -699,3 +699,23 @@ main>section.topicSection,main>section.otherTopics,main>section#services{
  .retail{grid-template-columns:1fr;gap:24px}
  .frontCopy .cta+.cta{margin-top:10px}
 }
+.decision{display:grid;grid-template-columns:minmax(210px,346px) minmax(0,1fr);gap:6vw;max-width:1450px;margin:auto}
+.decision img{width:100%;height:auto;display:block;border-radius:9px}
+.decision h2{margin:2em 0 .65em;font-size:clamp(24px,2.4vw,36px)}
+.decision h2:first-child{margin-top:0}
+.decision table{width:100%;border-collapse:collapse;table-layout:fixed;margin:22px 0}
+.decision th,.decision td{padding:16px 0;border-bottom:1px solid #b7b5b1;text-align:left;vertical-align:top;font:inherit;line-height:1.65}
+.decision th:first-child{width:37%;padding-right:16px}
+.decision th a{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.decision thead th{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+.decision summary{font-size:clamp(18px,1.55vw,24px)}
+.decision article,.decision .line{overflow-wrap:anywhere;min-width:0}
+.findCare label{display:block;margin-top:22px}
+.findCare #matches:has(a:not([hidden])){max-height:300px;overflow:auto;margin-bottom:22px}
+@media(max-width:760px){
+.decision{grid-template-columns:1fr;gap:28px;padding:36px 5%}
+.decision img{max-width:346px;margin:auto}
+.decision table{font-size:14px}
+.findCare{width:90%}
+.findCare .cta{width:100%}
+}

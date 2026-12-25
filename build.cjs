@@ -40,7 +40,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=explore1"></head>
+<title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=concern1"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
@@ -100,13 +100,11 @@ Object.assign(bilingual.dict,{
 })
 page('treatments','Treatments',opening(photo('story s8'),label('Treatment guide')+'<h1>Treatments for<br>skin, face <i>& body</i></h1><p>Explore skin, face, body and hair treatments by category, or look up a product by name.</p>'+link('treatments.html#services','Explore Treatments')+guide.directory)+
  explore.services+faq+band('Unsure where to start?',link('concerns.html','Browse by concern')+plan()))
+Object.assign(bilingual.dict,{'Find a treatment or brand':'查找疗程或品牌','Try Restylane, HIFU or Pico Laser.':'输入疗程或品牌，例如 Restylane、HIFU 或皮秒激光。'})
 page('concerns','Skin, Face & Body Concerns',opening('concerns',label('Your concerns')+'<h1>Skin, Face & Body Concerns</h1><p>Start with your face or skin, or explore changes in firmness, body contours and hair.</p>'+link('concerns.html#topics','Browse concerns'))+
- explore.topics+band('Know the treatment name?',link('treatments.html','All treatments')))
+ explore.topics+'<section class="guide findCare"><h2>Find a treatment or brand</h2><p>Try Restylane, HIFU or Pico Laser.</p>'+guide.search+link('treatments.html','All treatments')+'</section>')
 const points=items=>items.map((x,i)=>'<div class="point"><b>0'+(i+1)+'</b>'+x+'</div>').join('')
-concerns.forEach(([title,slug,desc,areas,ids],i)=>{
- page(slug,title,opening(photo(['story s0','story s1','story s2','story s3','walking'][i]),'<a class="label" href="concerns.html">All concerns</a><h1>'+title+'</h1><p>'+desc+'</p>'+points(areas.split('|'))+plan(title))+
- '<section class="paper">'+label('Consultation guide')+'<h2>Options to <i>discuss</i></h2>'+treatments(ids)+'</section>'+band('Bring your questions',plan(title)),'concerns')
-})
+require('./concern-details.cjs').render({page,opening,photo,plan,dict:bilingual.dict,entries:explore.entries,sections:guide.sections})
 const fillerBrands=[
  ['Restylane','Galderma','restylane','Restylane Injectable Gel','Restylane is a family of hyaluronic acid gels. The original gel is used for facial folds, including the lines that run from the nose to the corners of the mouth.','https://www.restylaneusa.com/docs/Restylane-IFU'],
  ['Belotero','Merz Aesthetics','belotero','Belotero Balance','Belotero includes hyaluronic acid fillers such as Balance. Your doctor can assess the depth of a wrinkle or fold and explain which formulation may suit it.','https://www.belotero.com/'],
@@ -167,7 +165,7 @@ groups.forEach(([title,options,desc],i)=>{
 })
 page('faq','FAQ',opening(18,label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+plan())+'<section id="faq">'+fs.readFileSync('faq.inc','utf8')+
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')
-page('consultation','Consultation',opening(photo('story s6'),label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p>')+'<section class="planner"><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat()))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p></section>')
+page('consultation','Consultation',opening(photo('story s6'),label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p>')+'<section class="planner"><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat(),explore.entries.map(e=>e[1])))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p></section>')
 
 require('./magazine.cjs')(page,bilingual.dict,opening)
 guide.render(page,opening)

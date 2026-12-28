@@ -41,7 +41,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"team1":"nav2"}"></head>
+<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"portrait3":"nav2"}"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
@@ -90,6 +90,7 @@ const processBlock=`<section class="careSteps" id="consultation-steps">
 </ol></section>`
 const band=(title,cta)=>'<section class="band"><h2>'+title+'</h2>'+cta+'</section>'
 const cards=concerns.map(([title,slug])=>'<a href="'+slug+'.html">'+title+'</a>').join('')
+Object.assign(bilingual.dict,{"The art of":"细微改变，","subtle refinement.":"自然如你"})
 page('index','Home',fs.readFileSync('hero.inc','utf8').replace('</a></div>','</a>'+plan()+'</div>')+
  '<section class="showcase"><div class="heading"><div>'+label('The Valley Signature Clinic')+'<h2>Featured <i>treatments</i></h2></div>'+link('treatments.html','View all treatments')+'</div>'+featured([1,5,2,4])+'</section>'+
  '<section id="concerns">'+label('Your concerns')+'<h2>What would you like to <i>explore?</i></h2><div class="grid">'+cards+'</div></section>'+

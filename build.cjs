@@ -41,7 +41,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"portrait3":"nav2"}"></head>
+<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"trio1":"nav2"}"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>

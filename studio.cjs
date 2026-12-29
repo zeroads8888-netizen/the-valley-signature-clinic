@@ -44,8 +44,9 @@ module.exports=(services,tr)=>{
   'lifting-tightening':['products/ultherapy.png','Ultherapy'],
   'dermal-fillers':['products/filler-trio.webp','Restylane · Belotero · Juvéderm']
  })[slug]
+ const backdrop=!rec&&slug==='lifting-tightening'?' style="background:radial-gradient(ellipse 25% 5% at 48% 91%,#482d2055,transparent),url(assets/studio/lift-room.webp) center/cover no-repeat"':''
  const [file,alt]=cover||[src+'.webp',slug==='endolift'?'Endolift · LASEmaR 1500':name]
- return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img width="308" height="308" loading="lazy" src="assets/${file}" alt="${alt}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
+ return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img${backdrop} width="308" height="308" loading="lazy" src="assets/${file}" alt="${alt}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
  }
  return {cards:services.slice(0,16).map((_,i)=>card(i)).join(''),related:file=>{
  const set=pairs[file]

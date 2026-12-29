@@ -46,7 +46,10 @@ module.exports=(services,tr)=>{
  })[slug]
  const backdrop=!rec&&slug==='lifting-tightening'?' style="background:radial-gradient(ellipse 25% 5% at 48% 91%,#482d2055,transparent),url(assets/studio/lift-room.webp) center/cover no-repeat"':''
  const [file,alt]=cover||[src+'.webp',slug==='endolift'?'Endolift · LASEmaR 1500':name]
- return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img${backdrop} width="308" height="308" loading="lazy" src="assets/${file}" alt="${alt}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
+ const laser=!rec&&slug==="endolift"
+ const room=laser?'<picture style="display:block;aspect-ratio:1;background:radial-gradient(ellipse 45% 10% at 51% 61%,#44241399,transparent),url(assets/studio/endo-room.webp) center/cover no-repeat">':""
+ const mask=laser?' style="display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;clip-path:polygon(7.10% 28.49%,7.53% 26.56%,8.82% 25.05%,10.75% 24.19%,54.19% 23.55%,87.10% 29.35%,89.03% 30.22%,90.54% 32.80%,91.83% 54.52%,90.97% 56.88%,89.03% 58.39%,83.87% 59.03%,83.01% 60.32%,80.65% 60.54%,80.00% 59.46%,35.70% 64.62%,34.62% 65.70%,32.26% 65.70%,30.75% 64.62%,30.54% 62.47%,16.34% 53.01%,15.70% 53.66%,13.33% 53.23%,12.47% 52.15%,12.47% 50.65%,8.39% 47.85%,7.10% 45.70%)"':""
+ return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}">${room}<img${mask}${backdrop} width="308" height="308" loading="lazy" src="assets/${file}" alt="${alt}">${laser?"</picture>":""}<div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
  }
  return {cards:services.slice(0,16).map((_,i)=>card(i)).join(''),related:file=>{
  const set=pairs[file]

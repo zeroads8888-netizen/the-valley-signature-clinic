@@ -53,7 +53,7 @@ module.exports = dict => {
  [26,1,'Skin Boosters','水光疗程','Profhilo · Rejuran · NCTF','Profhilo · Rejuran · NCTF','skin-boosters','Browse injectable options for hydration and texture.', '了解水润度与肤质相关的注射项目。'],
  [27,1,'Collagen Stimulators','胶原刺激疗程','Sculptra · Radiesse · Linerase','Sculptra · Radiesse · Linerase','biostimulation','Compare products and how changes are reviewed over time.', '了解不同产品与后续评估安排。'],
  [30,3,'Acne & Scar Care','痘痘与疤痕护理','Peels · Scar subcision','换肤 · 皮下剥离','skin-procedures','Explore care for active spots and indented scars.', '了解发炎痘痘与凹陷痘疤的护理。'],
- [31,4,'Body Contouring','身体塑形','Clatuu · Endolift Body','Clatuu · Endolift 身体','contour-guide','Compare cooling and energy devices by body area.', '按身体部位比较冷冻与能量仪器。'],
+ [31,4,'Body Contouring','身体塑形','BTL EXION · Endolift Body','BTL EXION · Endolift 身体','contour-guide','Explore body treatments by area.', '按部位了解身体护理项目。'],
  [32,5,'Hair Restoration','植发与头皮护理','FUE · PRP · PRF','FUE · PRP · PRF','hair-scalp','Explore scalp care and hair transplant options.', '了解头皮护理与毛发移植。'],
  [33,3,'Medical Facials','医学面部护理','Hydrafacial · BMEDI','Hydrafacial · BMEDI','facial-care','Compare cleansing and hydration sessions.', '比较清洁和补水护理。'],
  [34,6,'IV Drip & Wellness','营养点滴与健康','Nutrient infusion guide','营养点滴指南','iv-drip-therapy','Review infusion options and health checks before a visit.', '了解点滴项目与事前健康评估。'],

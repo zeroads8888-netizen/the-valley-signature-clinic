@@ -4,7 +4,7 @@ const records=require('fs').readFileSync('concern-copy.txt','utf8').trim().split
  if(copy.length!==4||copy.some(x=>!x[1]))throw Error(slug)
  return {slug,refs:refs.split(','),options:options.split(','),reading:[...reading],copy}
 })
-const ids={expression:1,skin:10,lift:54,volume:5,collagen:11,chin:79,jaw:2,pigment:36,pico:49,acne:62,peel:59,scar:60,rf:76,facial:94,moisture:111,hydra:88,cleanse:109,calm:89,neck:3,weight:35,body:84,cold:81,hair:85,facehair:124,fue:67,brow:68,prp:70}
+const ids={expression:1,skin:10,lift:54,volume:5,collagen:11,chin:79,jaw:2,pigment:36,pico:49,acne:62,peel:59,scar:60,rf:76,facial:94,moisture:111,hydra:88,cleanse:109,calm:89,neck:3,weight:35,body:84,endobody:80,hair:85,facehair:124,fue:67,brow:68,prp:70}
 const images={0:'story s0',1:'story s3',2:'story s2',8:'story s1',15:'walking'}
 function render({page,opening,photo,plan,dict,entries,sections}){
  const t=(a,b)=>{dict[a]=b;return a}
@@ -30,7 +30,7 @@ function render({page,opening,photo,plan,dict,entries,sections}){
  page(slug,t(name+' in KL – Causes and Treatment Options',cn+'｜原因与吉隆坡疗程选择'),opening(cover,'<a class="label" href="concerns.html">All concerns</a><h1>'+name+'</h1><p>'+intro+'</p>'+plan(name))+
  `<section class="decision"><div><img src="assets/concerns/detail-${i}.webp" width="346" height="346" loading="lazy" alt="${t(name+' consultation guide',cn+'面诊指南')}"></div><article>
  <h2>${t('What to look for','先观察哪些变化？')}</h2><p>${observe}</p>
- <h2>${t('Related treatments','相关疗程')}</h2><p>${t('Select a treatment to see the details. Your doctor can explain whether either option fits your situation.','点选疗程名称查看详情。面诊时可请医生说明这些选项是否适合你。')}</p>
+ <h2>${t('Related treatments','相关疗程')}</h2><p>${options.length===1?t('Select the treatment to see the details and discuss suitability with your doctor.','点击疗程名称查看详情，并咨询医生是否适合你。'):t('Select a treatment to see the details. Your doctor can explain whether either option fits your situation.','点选疗程名称查看详情。面诊时可请医生说明这些选项是否适合你。')}</p>
  <table><thead><tr><th>${t('Treatment','疗程')}</th><th>${t('What to discuss','面诊重点')}</th></tr></thead><tbody>${rows}</tbody></table>
  <h2>${t('Common questions','常见问题')}</h2>${faq(q,a)}${faq(t(...prep.slice(0,2)),t(...prep.slice(2)))}
  ${faq(t('How much recovery time should I allow?','需要预留多久恢复？'),t('Timing depends on the procedure and your health. Before booking in KL, ask about swelling, work, outdoor activities and follow-up, especially if you plan to travel.','恢复时间视疗程和健康情况而定。在吉隆坡预约前，先问清肿胀期、何时能上班和户外活动，以及复诊安排，尤其是准备出远门时。'))}

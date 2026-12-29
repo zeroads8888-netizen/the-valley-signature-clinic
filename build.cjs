@@ -41,7 +41,7 @@ function page(file,title,body,active=file){
  }
  bilingual.write(file,`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#e3e1dd"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"trio1":"nav2"}"></head>
+<link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/font0" as="font" crossorigin><title>${title} | The Valley Signature Clinic</title><link rel="stylesheet" href="style.css?v=${file==="index"?"trio1":file==="lifting-tightening"?"hifu2":"nav2"}"></head>
 <body><header><a class="logo" href="index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a>
 <nav id="menu">${links}</nav>${plan()}<button id="toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></header>
 <main>${body}</main>
@@ -140,10 +140,11 @@ const featuredProducts = [
 const collections = {
  1:['profhilo.jpg','exohl.png','nctf.jpg','hilowave.jpg','rejuran.jpg','juvelook.webp inno.jpg'],
  3:['sculptra.jpg','radiesse.png','pbserum.jpg'],
- 5:['hifu.jpg','ultherapy.png','density.png']
+ 5:['hifu-scene','ultherapy.png','density.png']
 }
 const visitText=['Forehead assessment for expression lines','Skin booster appointment','Facial proportions assessment','Cheek assessment for biostimulation','Lower face laser treatment','Ultrasound treatment along the jaw','Weight management consultation','IV infusion visit']
 function productImages(files,title){
+ if(files==='hifu-scene')return '<div class="productShots treatmentScene"><img width="398" height="398" loading="lazy" src="assets/explore/28.webp" alt="HIFU"></div>' 
  return '<div class="productShots">'+files.split(' ').map((src,j)=>'<img src="assets/products/'+src+'" alt="'+(title.split(' + ')[j]||title)+'">').join('')+'</div>'
 }
 function treatmentHead(i,title,desc){
@@ -178,6 +179,8 @@ for (const file of fs.readdirSync('.').filter(name=>name.endsWith('.html')&&!nam
  const html=fs.readFileSync(file,'utf8')
  const keys=[...html.matchAll(/<img [^>]*src="([^"]+)"|class="photo ([^"]+)"|class="visitPhoto ([^"]+)"/g)].map(m=>m[1]||m[2]||m[3])
  for(const key of keys){
+  // Endolift cards intentionally show the device from the product page.
+  if(key==='assets/products/lasemar.webp' && ['treatments.html','filler-range.html','contour-guide.html'].includes(file))continue
   if(usedPhotos.has(key))throw new Error('Duplicate photo '+key+' in '+usedPhotos.get(key)+' and '+file)
   usedPhotos.set(key,file)
  }

@@ -820,3 +820,5 @@ body main .hero+.showcase{background:linear-gradient(110deg,#f4f2ee,#eeebe5)}
 }
 @media(max-width:920px){body main .hero{padding-top:min(71vw,530px)}}
 @media(min-width:921px) and (max-width:1100px){body main .hero{min-height:36.67vw;padding-block:22px}body main .hero>div{width:45%}body main .hero h1{font-size:3.5vw}body main .hero .cta{padding-inline:10px}}
+.productOption .treatmentScene{background:transparent;padding:0}
+.productOption .treatmentScene img{object-fit:cover;object-position:center 51%;mask-image:linear-gradient(black 63%,transparent)}

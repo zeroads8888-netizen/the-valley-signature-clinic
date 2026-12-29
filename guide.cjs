@@ -37,7 +37,7 @@ module.exports=dict=>{
  const lead=t('Find a treatment, device or skincare brand by name. Select a category to compare options and prepare questions for your doctor.','输入疗程、仪器或护肤品牌名称，或按分类浏览，比较不同项目并准备面诊问题。')
  page('directory',title,opening(17,'<h1>'+title+'</h1><p>'+lead+'</p>')+'<section class="guide">'+search+'<div class="guideNav">'+sections.map(entry).join('')+'</div><p>'+note+'</p></section>','treatments')
  sections.forEach((s,i)=>{
- const cards=s.items.map(x=>`<article id="item-${x.id}"><figure><img src="assets/guide/${x.id}.webp" width="276" height="276" loading="lazy" alt=""></figure><div><h2>${x.name}</h2><p>${x.en}</p></div></article>`).join('')
+ const cards=s.items.map(x=>`<article id="item-${x.id}"><figure><img src="assets/${x.id==='82'?'explore/31':'guide/'+x.id}.webp" width="276" height="276" loading="lazy" alt=""></figure><div><h2>${x.id==='82'?'<a href="exion-guide.html#item-84">BTL EXION</a>':x.name}</h2><p>${x.en}</p></div></article>`).join('')
  const ref=refs[i]?'<a class="line" href="'+refs[i][1]+'">'+refs[i][0]+'</a>':''
 
  const back='<a class="label" href="directory.html">'+title+'</a>'

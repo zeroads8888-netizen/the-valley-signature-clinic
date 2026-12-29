@@ -94,9 +94,7 @@
 #contour-guide|Endolift and body care|Endolift 与身体护理|Treatment areas are discussion topics. Confirm suitability, possible burns, swelling and recovery for each technique.|以下部位仅供面诊讨论。需按技术确认适用性、灼伤与肿胀风险及恢复时间。
 79|Endolift Face|Endolift 面部|Full face, face and neck, midface, lower face, chin, neck, eye bags and brow lift require separate assessments.|分区包括全脸、面颈、中面部、下半脸、下巴、颈部、眼袋与提眉，需分别评估。
 80|Endolift Body|Endolift 身体|Abdomen, both arms, chest, bra line and flanks. Suspected gynecomastia requires a diagnosis first.|腹部、双臂、胸部、内衣边缘及侧腰。怀疑男性乳房发育时，应先明确诊断。
-81|Clatuu||A cooling-based contour enquiry. Ask about cold sensitivity, numbness and the risk of enlargement of treated fat.|冷冻塑形咨询，了解冷敏感、麻木与处理区域脂肪反常增大的风险。
-82|MP body treatment|MP 身体项目|Neck, arms, back, breast area, thighs, calves, abdomen and buttocks. Confirm the exact device behind MP.|颈、手臂、背、胸、大腿、小腿、腹及臀部。需确认 MP 代表的设备。
-83|Breast massage|胸部按摩|A comfort-care enquiry. New pain or lumps need medical assessment first.|舒适护理咨询。如有新出现的疼痛或肿块，须先接受医学检查。
+82|BTL EXION||Discuss the area you want to treat, the applicator your clinician would use and what to expect afterwards.|面诊时可讨论想护理的身体部位、适用的探头和护理后的注意事项。
 #hair-removal|Hair removal by area|分区脱毛|Confirm the method, skin sensitivity and timing around recent sun exposure. Discuss redness, irritation and the interval between visits.|先确认脱毛方式、肌肤敏感度及近期日晒情况，了解泛红、刺激和护理间隔。
 85|Legs and feet|腿部与足部|Full lower limbs, thighs including knees, lower legs, feet and toes can be discussed separately.|全腿、大腿含膝盖、小腿、脚背及脚趾可分区讨论。
 124|Face and neck|面部与颈部脱毛|Full face, upper and lower lip area, chin and neck, or sideburns. Mark the hairline you want to retain.|全脸、上下唇周、下巴与颈部或鬓角，面诊时指出想保留的发际边界。

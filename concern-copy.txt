@@ -94,19 +94,19 @@ Note appetite, medication changes and whether you intended to lose weight. See a
 Can body contouring help me lose weight?|局部塑形能减重吗？
 Body contouring targets local shape. It does not treat obesity or replace medical weight management.|局部塑形针对身体线条，不能治疗肥胖或取代医学体重管理。
 
-abdomen-waist|body,neck|body,cold|231
+abdomen-waist|body,neck|body,endobody|231
 A waistband that feels tighter after meals is different from a persistent change in waist contour. Track when it happens.|饭后腰头变紧和腰围持续变化不同。先记录这种变化出现的时间。
 Tell your doctor about previous surgery, scars or a new bulge. Have a painful or growing lump checked first.|告诉医生腹部手术史、疤痕或新隆起的情况。若有疼痛或变大的肿块，应先检查。
 Can a contouring device treat bloating?|塑形仪器能改善腹胀吗？
 No. Discuss recurring bloating with a doctor before exploring local contour options.|不能。若经常腹胀，应先请医生找出原因，再考虑局部塑形。
 
-upper-arms|body,age|body,cold|231
+upper-arms|body,age|body,endobody|231
 Loose skin and local fullness can both affect the upper arm outline. The distinction matters when comparing devices.|上臂松皮和局部丰满都会影响手臂线条，比较仪器之前要先分清。
 Show the area with your arms relaxed and raised. Mention recent weight changes and any numbness.|让医生看看手臂自然垂下和抬起时的差别，并说明近期体重变化和麻木情况。
 Can a device remove excess skin?|仪器能去掉多余的皮肤吗？
 Non-invasive devices do not cut away skin. Ask what degree of change is plausible if loose skin is your main concern.|非侵入式仪器不会切除皮肤。如果主要困扰是松皮，可请医生说明实际可能改善多少。
 
-thighs-calves|legs,body|body,cold|231
+thighs-calves|legs,body|body|231
 First distinguish a long-standing leg shape from new swelling. Sudden swelling and pain in one leg need urgent medical assessment.|先分清原有腿型和近期肿胀。单侧腿突然肿痛需要立即就医。
 If leg pain and swelling come with breathlessness or chest pain, seek emergency help immediately. Do not wait for an aesthetic appointment.|腿部肿痛若伴有气促或胸痛，应立即寻求急救，不要等医美预约。
 Can the same device be used on thighs and calves?|大腿和小腿可以用同一款仪器吗？

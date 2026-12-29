@@ -38,9 +38,9 @@ module.exports=(services,tr)=>{
  const card=(i,rec)=>{
  const [,g,en,cn,eg,zh,slug,desc,cnDesc]=services[i]
  const [id,,href,title,ct]=rec||[i]
- const src=typeof id==='string'?'explore/'+id.slice(1):'studio/'+id
+ const src=slug==='endolift'?'products/lasemar':typeof id==='string'?'explore/'+id.slice(1):'studio/'+id
  const name=tr(title||en,ct||cn)
- return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img width="308" height="308" loading="lazy" src="assets/${src}.webp" alt="${name}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
+ return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img width="308" height="308" loading="lazy" src="assets/${src}.webp" alt="${slug==='endolift'?'Endolift · LASEmaR 1500':name}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
  }
  return {cards:services.slice(0,16).map((_,i)=>card(i)).join(''),related:file=>{
  const set=pairs[file]

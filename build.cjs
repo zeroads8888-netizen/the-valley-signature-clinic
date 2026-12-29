@@ -144,7 +144,7 @@ const collections = {
 }
 const visitText=['Forehead assessment for expression lines','Skin booster appointment','Facial proportions assessment','Cheek assessment for biostimulation','Lower face laser treatment','Ultrasound treatment along the jaw','Weight management consultation','IV infusion visit']
 function productImages(files,title){
- if(files==='hifu-scene')return '<div class="productShots treatmentScene"><img width="398" height="398" loading="lazy" src="assets/explore/28.webp" alt="HIFU"></div>' 
+ if(files==='hifu-scene')return '<div class="productShots treatmentScene"><img width="900" height="600" loading="lazy" src="assets/hifu-visit.webp" alt="HIFU"></div>' 
  return '<div class="productShots">'+files.split(' ').map((src,j)=>'<img src="assets/products/'+src+'" alt="'+(title.split(' + ')[j]||title)+'">').join('')+'</div>'
 }
 function treatmentHead(i,title,desc){
@@ -159,16 +159,17 @@ function treatmentOptions(i){
  return `<article class="${file?'productOption':''}">${file?productImages(file,name):''}<b>0${j+1}</b><h3>${name}</h3><p>${prompts[i][j]}</p><a href="consultation.html?topic=${encodeURIComponent(name)}">Enquire about ${name}</a></article>`
  }).join('')
 }
+const endoCare=require("./endolift.cjs")(bilingual.dict)
 groups.forEach(([title,options,desc],i)=>{
  const opts=treatmentOptions(i)
- page(slugs[i],title,treatmentHead(i,title,desc)+guide.related(i)+
- '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>'+
+ page(slugs[i],title,treatmentHead(i,title,desc)+(i===4?endoCare.html+guide.related(i):guide.related(i)+
+ '<section class="showcase serviceOptions">'+label(i===4?'Treatment areas':'Consultation guide')+'<h2>Explore <i>'+(i===7?'nutrient IV drip therapies':title.toLowerCase())+'</i></h2><div class="options">'+opts+'</div>'+((i===2||collections[i])?'<p class="packNote">Product images and device models are for reference. Specific formulations and local packaging may vary. Please confirm availability with the clinic.</p>':'')+'</section>')+
  '<section class="process questionsOnly"><div>'+label('Before deciding')+'<h2>Questions for <i>your doctor</i></h2>'+points(questions[i])+'<p>Discuss potential risks, recovery and alternatives before choosing a treatment.</p>'+link('faq.html','Visit the FAQ')+'</div></section>'+
  (i===7?band('Plan your <i>visit</i>',plan(title)):band('Related <i>concerns</i>',concerns.filter(c=>c[4].includes(i)).map(c=>link(c[1]+'.html',c[0])).join(''))),'treatments')
 })
 page('faq','FAQ',opening(18,label('Before your visit')+'<h1>Frequently asked <i>questions</i></h1>'+plan())+'<section id="faq">'+fs.readFileSync('faq.inc','utf8')+
 '<details><summary>What should I bring?</summary><p>Bring a list of current medicines, allergies and previous procedures, along with any questions you want to cover.</p></details><details><summary>How do I prepare an enquiry?</summary><p>Choose a topic in the consultation planner, edit the message and copy it into your preferred messaging app. The clinic will need to confirm a time separately.</p></details>'+plan()+'</section>')
-page('consultation','Consultation',opening(photo('story s6'),label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p>')+'<section class="planner"><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat(),explore.entries.map(e=>e[1])))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p></section>')
+page('consultation','Consultation',opening(photo('story s6'),label('Your first visit')+'<h1>Plan a <i>consultation</i></h1><p>Choose a topic and personalise your message. Copy it to send to the clinic separately.</p>')+'<section class="planner"><label for="topic">I’d like to discuss</label><select id="topic"><option>General consultation</option>'+[...new Set([...groups,...concerns].map(c=>c[0]).concat(optionsByType.flat(),endoCare.topics,explore.entries.map(e=>e[1])))].map(c=>'<option>'+c+'</option>').join('')+'</select><textarea rows="5" aria-label="Your enquiry"></textarea><button class="cta" id="copy">Copy enquiry</button><p>No message is sent or appointment booked on this page.</p></section>')
 
 guide.render(page,opening)
 require('./magazine.cjs')(page,bilingual.dict,opening)

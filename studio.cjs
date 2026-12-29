@@ -33,14 +33,19 @@ const paths=[
 'M12 14V3m-5 5 5-5 5 5M4 11q1 9 8 10 7-1 8-10',
 'M12 2Q5 11 5 14a7 7 0 0 0 14 0Q19 11 12 2Z',
 'M3 12h5l3-8 3 16 3-8h4']
-const icon=[0,1,2,3,0,4,0,4,3,1,4,4,2,2,5,0,5,4,4]
+const icon=[0,1,2,3,4,4,0,4,3,1,4,4,2,2,5,0,5,4,4]
 module.exports=(services,tr)=>{
  const card=(i,rec)=>{
  const [,g,en,cn,eg,zh,slug,desc,cnDesc]=services[i]
  const [id,,href,title,ct]=rec||[i]
  const src=slug==='endolift'?'products/lasemar':typeof id==='string'?'explore/'+id.slice(1):'studio/'+id
  const name=tr(title||en,ct||cn)
- return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img width="308" height="308" loading="lazy" src="assets/${src}.webp" alt="${slug==='endolift'?'Endolift · LASEmaR 1500':name}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
+ const cover=!rec&&({
+  'lifting-tightening':['products/ultherapy.png','Ultherapy'],
+  'dermal-fillers':['products/filler-trio.webp','Restylane · Belotero · Juvéderm']
+ })[slug]
+ const [file,alt]=cover||[src+'.webp',slug==='endolift'?'Endolift · LASEmaR 1500':name]
+ return `<a class="studioCard" ${rec?'':'data-service="'+g+'"'} href="${href||slug+'.html'}"><img width="308" height="308" loading="lazy" src="assets/${file}" alt="${alt}"><div>${rec?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icon[i]]+'"/></svg>'}<h3>${name}</h3><p>${tr(desc,cnDesc)}</p>${rec?'':'<div class="examples"><small>'+tr('Example treatments','项目举例')+'</small>'+tr(eg,zh)+'</div>'}<span>${tr('View treatment','查看疗程')}</span></div></a>`
  }
  return {cards:services.slice(0,16).map((_,i)=>card(i)).join(''),related:file=>{
  const set=pairs[file]

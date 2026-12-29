@@ -182,6 +182,7 @@ for (const file of fs.readdirSync('.').filter(name=>name.endsWith('.html')&&!nam
  for(const key of keys){
   // Endolift cards intentionally show the device from the product page.
   if(key==='assets/products/lasemar.webp' && ['treatments.html','filler-range.html','contour-guide.html'].includes(file))continue
+  if(key==='assets/products/ultherapy.png' && file==='treatments.html')continue
   if(usedPhotos.has(key))throw new Error('Duplicate photo '+key+' in '+usedPhotos.get(key)+' and '+file)
   usedPhotos.set(key,file)
  }

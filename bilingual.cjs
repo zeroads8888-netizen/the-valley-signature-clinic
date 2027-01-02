@@ -10,8 +10,8 @@ function footer(c){
  const t=(a,b)=>c?b:a
  const col=(label,items)=>'<div class="footList"><b>'+label+'</b>'+items.map(([f,n])=>'<a href="'+(c?'zh-':'')+f+'">'+n+'</a>').join('')+'</div>'
  return `<footer class="foot"><div class="brandInfoBox"><a class="logo" href="${c?'zh-':''}index.html">THE VALLEY<small>SIGNATURE CLINIC</small></a><p>${t('Aesthetic consultations for skin, facial features and body contours.','专注肌肤、面部与身体轮廓的医学美容咨询。')}</p>
- <div data-nosnippet><strong>${t('Sample contact details','联系资料示例')}</strong>
- <dl><dt>${t('Phone','电话')}</dt><dd>+60 1X-XXX XXXX</dd><dt>${t('Email','邮箱')}</dt><dd>hello@valley.example</dd><dt>${t('Location','地点')}</dt><dd>${t('Kuala Lumpur, Malaysia','马来西亚，吉隆坡')}</dd></dl>
+ <div><strong>${t("Contact us","联系我们")}</strong>
+ <dl><dt>${t("Phone","电话")}</dt><dd><a href="tel:+60122159628">+60 12 215 9628</a></dd><dt>${t("Address","地址")}</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=C-G-31%2010%20Boulevard%2C%20Lebuhraya%20SPRINT%2C%20Kampung%20Sungai%20Kayu%20Ara%2C%2047400%20Petaling%20Jaya%2C%20Selangor%2C%20Malaysia">C-G-31 10 Boulevard, Lebuhraya SPRINT, Kampung Sungai Kayu Ara, 47400 Petaling Jaya, Selangor, Malaysia</a></dd></dl>
  </div><div class="networks">${Object.entries(icons).map(([name,icon])=>`<button type="button" aria-label="${name}" aria-disabled="true" data-tip="${name} · ${t('Sample','示例')}"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6">${icon}</svg></button>`).join('')}</div></div>
  ${col(t('Explore','探索'),[['index.html',t('Home','首页')],['index.html#consultation-steps',t('Your consultation','咨询流程')],['blogs.html',t('Magazine','悦谷杂志')]])}
  ${col(t('Discover','了解更多'),[['treatments.html',t('All treatments','全部疗程')],['concerns.html',t('All concerns','常见困扰')],['faq.html',t('Frequently asked questions','常见问题')],['consultation.html',t('Plan a consultation','咨询预约')]])}
